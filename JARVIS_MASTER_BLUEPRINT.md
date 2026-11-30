@@ -1173,6 +1173,24 @@ This is an approved high-level JARVIS architecture direction. It is a **blueprin
 
 ### Priority 39 — Infinity Evolution Engine (system-wide meta-evolution)
 
+#### Foundational objective — Limitless Intelligence Architecture
+
+**Vision:** JARVIS must not be architecturally locked to one model, provider, algorithm, intelligence technique, device class or fixed feature set. It should be able to discover, evaluate and safely adopt better capabilities over time, including capabilities that were not anticipated when the current blueprint was written. “Limitless” is an aspirational direction, not a claim of literally unlimited compute, knowledge, access, autonomy or guaranteed success. Real execution remains bounded by available resources, laws, platform/API rules, evidence, compatibility and explicit authorization.
+
+- [ ] **Intelligence Expansion:** discover and evaluate new models, reasoning approaches, algorithms, orchestration strategies and specialist tools; select them by task-specific evidence rather than brand or novelty.
+- [ ] **Capability Expansion:** identify missing abilities from owner goals and observed task gaps; design modular skills, tools and workflows that extend JARVIS without duplicating existing M01–M19 module ownership.
+- [ ] **Technology Independence:** use provider-neutral interfaces and replaceable adapters so the system is not hard-wired to one AI provider, model family, cloud, API or framework. Support graceful fallback only where alternatives are configured, authorized and tested; never imply that a fallback exists when it does not.
+- [ ] **Self-Improvement:** continuously evaluate quality, reliability, efficiency and compatibility; identify weaknesses, formulate improvement hypotheses, run controlled comparisons and retain only changes that meet acceptance criteria. Preserve versioned baselines and regression coverage.
+- [ ] **Resource Intelligence:** choose local, device, backend or cloud execution according to actual capability, latency, battery, storage, connectivity, quota, cost and privacy requirements. Defer or stop work safely when resources are insufficient; do not bypass quotas or platform restrictions.
+- [ ] **Knowledge Expansion:** acquire and refresh knowledge across new domains using the Internet Evolution Engine and trusted sources; track provenance, dates, uncertainty and contradictions; distinguish retrieved facts from inference and stale knowledge.
+- [ ] **Compatibility Expansion:** monitor and assess new Android versions, device capabilities, APIs, model formats, integrations and platform changes; use capability detection and compatibility tests rather than assuming universal support.
+- [ ] **Future Readiness:** keep clean extension points, versioned contracts, migration paths and replaceable components so future technologies can be integrated without rebuilding the whole system.
+- [ ] **Innovation & Invention:** go beyond copying known features. Detect unmet needs and capability gaps, generate original feature concepts, compare alternative designs, research feasibility, prototype in isolated environments, test measurable outcomes and present the strongest evidence-backed proposal. A concept must not be described as a working feature until implemented and verified.
+- [ ] **Open-ended discovery:** do not impose an arbitrary fixed ceiling on the number of ideas, candidate designs, supported modules or improvement cycles. Continue only while there is a useful hypothesis, adequate resources and measurable evidence; stop, report or request owner input when progress stalls or risk rises.
+- [ ] **Safe adoption boundary:** no new capability may bypass owner consent, authentication, privacy, security, audit logging, testing, rollback or platform/legal restrictions. Self-improvement may evolve replaceable algorithms and non-protected components, but changes to trust controls, permissions, deployment, external sharing or live actions require separate explicit review and authorization.
+- [ ] **Honest capability accounting:** label each discovery as idea, researched proposal, prototype, implemented, automated-test-passed, CI-passed, released or device-verified. Never equate a blueprint entry, model claim, generated code or successful compilation with a fully working capability.
+
+
 **Purpose:** Let the owner give a natural-language instruction such as, “This feature is not working properly; analyse it completely and fully upgrade it.” JARVIS should then carry out a complete, evidence-led engineering workflow for the selected feature or engine, instead of merely suggesting a small patch.
 
 - [ ] **Universal target selection:** accept an owner-selected feature, module, engine, workflow, integration, backend component or project. Resolve the exact target and its dependencies; ask one focused clarification only when the target cannot be identified safely.
