@@ -1501,3 +1501,15 @@ JARVIS only; the separate Even project remains untouched.
 - Added measurable acceptance, privacy/security review, resource budgeting, testing, audit and rollback requirements. Clarified that loyalty is trustworthy service, not blind obedience or emotional dependency.
 - **Status: blueprint only.** No Android/backend implementation, tests, CI, APK build or Poco M4 Pro 4G verification is claimed. PR #79 remains a draft and has not been merged.
 - JARVIS only; the separate Even project remains untouched.
+
+
+## Blueprint enhancement — Infinity Command Intelligence & Execution Engine (2026-12-01)
+
+- Added **Priority 39B — Infinity Command Intelligence & Execution Engine** to the existing Priority 39 on `feature/infinity-evolution-engine-blueprint`.
+- Established the **Zero-Abandonment Command** principle: JARVIS must carry every understood, legitimate and authorized command through to verified completion where its real capabilities permit; otherwise it must clearly explain the blocker and preserve safe resumable progress.
+- Specified universal Hindi/Hinglish/English command understanding, intent/outcome resolution, dependency-aware planning, persistent task states, authorized autonomous execution, adaptive bounded recovery, cross-platform orchestration, postcondition verification, owner visibility/control, and learning from outcomes.
+- Added explicit handling for sensitive actions, step-specific confirmation, permissions, privacy, platform/service limits, retries, idempotency, checkpoints, cancellation, rollback and truthful reporting.
+- Mapped integration to existing M01, M02, M03, M06, M07, M09, M12, M13, M14, M16 and M17 ownership to prevent duplicate command routers, stores, permission systems or schedulers.
+- Added acceptance criteria for multilingual commands, recovery/resume, duplicate-side-effect prevention, confirmation gates, honest completion status, offline/permission/provider failures and regression testing.
+- **Status: blueprint only.** No Android/backend code was changed, no tests/CI/APK build were run for this addition, and no Poco M4 Pro 4G device verification is claimed. PR #79 remains unmerged unless separately verified; do not merge without the owner's explicit instruction.
+- JARVIS only; the separate Even project remains untouched.
