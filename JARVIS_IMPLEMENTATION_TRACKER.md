@@ -1470,3 +1470,13 @@ JARVIS only; the separate Even project remains untouched.
 
 - Live M16 device/collaboration sync, M17 private wireless or satellite-provider service, M18 physical robotics hardware control, and M19 real booking/payment transactions remain provider-, account-, hardware- or permission-dependent. The current code offers safe local/manual handoffs only; it does not claim those external integrations are complete.
 - JARVIS only. The separate Even project remains untouched.
+
+## Blueprint addition — Infinity Evolution Engine (2026-12-01)
+
+- Added **Priority 39 — Infinity Evolution Engine** to `JARVIS_MASTER_BLUEPRINT.md` on branch `feature/infinity-evolution-engine-blueprint`.
+- Added **Priority 39A — Internet Evolution Engine** as its dedicated research-evolution subsystem.
+- Defined the owner-directed full-upgrade workflow: inspect blueprint and implementation, map gaps, reconstruct failures, redesign where needed, compare candidate architectures, prototype in isolation, run measurable tests, iterate, stage changes, preserve rollback and report evidence.
+- Connected the design to existing Priorities 17 (learning/research), 19 (Auto Debug & Self-Repair), 22 (Advanced Intelligence & Orchestration), 34 (Engineering Intelligence) and 37 (R&D Innovation Lab), with explicit duplicate-prevention rules.
+- Specified source-aware internet research, claim/evidence tracking, freshness, contradiction handling, provider/method evaluation, verified knowledge handoff and research-quality testing.
+- **Status: blueprint only.** No application/backend code was changed, no implementation is claimed, and no PR was merged. Implementation, automated tests, CI and Poco M4 Pro 4G verification remain pending.
+- Separate Even project remains untouched.
