@@ -1297,3 +1297,51 @@ The Internet Evolution Engine is a dedicated research capability that the Infini
 - [ ] Failed tests block promotion; rollback restores the verified prior state; reports accurately distinguish code presence, CI success, release and Poco M4 Pro 4G device verification.
 - [ ] Verify privacy minimization, secret redaction, data deletion/export controls, access boundaries, resource limits and regression behavior.
 - [ ] Blueprint inclusion is not implementation evidence. Each capability requires code, focused tests, integration/regression checks, CI evidence and target-device verification where applicable.
+
+
+### Priority 39B — Infinity Command Intelligence & Execution Engine
+**Core principle — Zero-Abandonment Command:** “Do not merely acknowledge a command. Carry it through to verified completion, or clearly explain the exact blocker.”
+
+JARVIS must treat every understood, legitimate and authorized owner command as an execution responsibility—not as a suggestion to discuss. It must make a serious, persistent, resource-aware effort to complete the requested outcome using capabilities, permissions, integrations and tools actually available to it.
+
+#### Required capabilities
+- [ ] **Universal Command Understanding:** understand natural-language commands in Hindi, Hinglish and English, including context-dependent phrasing, corrections, follow-up instructions and multi-part requests. Ask one concise clarification only when an ambiguity materially changes the action or outcome.
+- [ ] **Intent and Outcome Resolution:** identify the requested end state, constraints, priority, deadline (if any), required inputs, dependencies and what evidence will count as completion. Preserve the owner's stated goal rather than silently substituting an easier task.
+- [ ] **Execution Planning:** decompose a command into ordered, dependency-aware steps; select the most suitable available capability; estimate resource and time needs; and distinguish actions that can be performed now from those requiring a permission, account, device, service or owner-provided input.
+- [ ] **Persistent Task Ownership:** track accepted commands through queued, running, waiting-for-input/permission, retrying, completed, partially completed, failed or cancelled states. Keep the task alive across supported background/app lifecycle boundaries and resume safely where possible; do not imply persistence where Android or a service cannot provide it.
+- [ ] **Autonomous Authorized Execution:** execute low-risk, reversible and already-authorized steps without unnecessary repeated approval. For sensitive, external, costly, privacy-impacting or irreversible actions, obtain the specific confirmation or permission required before that step; do not treat a general command as blanket consent.
+- [ ] **Adaptive Recovery:** when a step fails, inspect the error and available diagnostics, retry within bounded limits, choose an alternative supported method, repair recoverable state and continue from the last verified checkpoint. Avoid infinite retry loops and duplicate side effects.
+- [ ] **Cross-Platform Orchestration:** coordinate Android-local functions, the JARVIS backend and explicitly connected external services only within their documented capabilities, account scopes, permissions and platform rules.
+- [ ] **Completion Verification:** verify the actual postcondition using the strongest available evidence (for example, a confirmed local state change or provider response). Distinguish “request submitted” from “delivered”, “opened” from “completed”, and “code generated” from “built and tested”.
+- [ ] **No Silent Abandonment:** never silently drop, forget or mark a command complete when blocked. Explain the precise blocker, what was completed, what remains, what input/permission is needed and the safest next action. Preserve partial progress where safe.
+- [ ] **Owner Visibility and Control:** provide concise progress updates for long tasks, allow status queries, pause/resume/cancel controls and an execution history that avoids storing unnecessary sensitive content.
+- [ ] **Learning from Outcomes:** with owner-controlled memory settings, use success/failure evidence to improve future planning and recovery; retain provenance and allow review/correction/deletion. Do not learn secrets or sensitive personal data by default.
+- [ ] **Resource and Capability Awareness:** do not pretend a missing API, offline network, revoked permission, unavailable device, unsupported Android feature or external account can be bypassed. Explain capability limits and offer an authorized alternative where one exists.
+
+#### Execution contract
+1. Acknowledge the intended outcome, not merely the wording of the command.
+2. Validate that the command is understood, within supported capability, authorized and safe.
+3. Plan the steps and begin all immediately executable, low-risk authorized work.
+4. Recover intelligently from errors and continue from verified checkpoints without repeating completed side effects.
+5. Verify the outcome before reporting success.
+6. If completion is impossible, report a truthful, actionable blocker and retain resumable progress when safe.
+
+#### Safety, consent and reliability boundaries
+- “Every command” means every legitimate command JARVIS can lawfully and technically perform with the owner's authorization; it is not a promise of unlimited access or guaranteed success.
+- Never bypass authentication, access controls, Android permission prompts, platform restrictions, service terms or another person's privacy.
+- Never facilitate harm, unauthorized access, impersonation, fraud or destructive actions.
+- Require step-specific confirmation for sensitive or irreversible actions such as sending communications, placing calls, purchases/payments, sharing private data, deleting important data, changing security settings or controlling consequential connected devices.
+- Use bounded retries, idempotency/deduplication keys where supported, checkpoints, timeouts, cancellation and rollback/compensation where possible.
+- Do not claim success without verifiable evidence; clearly label uncertain, queued, submitted and partially completed outcomes.
+- Integrate with existing M01 consent/privacy, M02 voice/intent understanding, M03 research, M06 communication, M07 reminders/task scheduling, M09 app intelligence, M12 data intelligence, M13 productivity, M14 diagnostics/recovery, M16 integration registry and M17 connectivity. Extend these owners; do not create duplicate command routers, task stores, permission systems or schedulers.
+
+#### Acceptance criteria
+- [ ] Hindi, Hinglish and English command tests cover direct, contextual, corrected, multi-step, ambiguous and unsupported requests.
+- [ ] A multi-step task resumes after a recoverable failure without repeating completed side effects.
+- [ ] Alternative-method recovery is bounded, logged and verified.
+- [ ] Sensitive actions stop at the correct confirmation/permission gate and resume only after valid authorization.
+- [ ] Tests prove that provider submission is not misreported as final delivery/completion.
+- [ ] Offline, revoked permission, unavailable integration, timeout, malformed response, cancellation and partial-failure cases produce clear status and actionable next steps.
+- [ ] Every completed task has evidence of its postcondition; every incomplete task has a truthful blocker and retained safe progress where possible.
+- [ ] Regression tests confirm existing voice, app commands, reminders, communications, privacy and diagnostics behavior is preserved.
+- [ ] Blueprint inclusion is not implementation evidence; code, focused tests, integration/regression checks, CI and target-device verification remain separate gates.
