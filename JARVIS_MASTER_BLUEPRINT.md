@@ -1166,3 +1166,82 @@ These eight modules are approved for the JARVIS product roadmap. The Android app
 - Offline catalogue browsing must work without Wi-Fi; online research, cloud agents and connected devices must clearly report when unavailable.
 - Do not claim a true holographic display, validated digital twin, autonomous physical robot control or smart-home compatibility without the required hardware and tests.
 - Keep all changes inside the JARVIS repository; do not modify Even.
+
+## Decision addition — 2026-12-01 (Infinity Evolution Engine & Internet Evolution Engine)
+
+This is an approved high-level JARVIS architecture direction. It is a **blueprint addition only**; no implementation or verification is implied. The Infinity Evolution Engine is the system-wide meta-evolution orchestrator. It coordinates and improves existing JARVIS engines rather than duplicating their responsibilities. Its design has no predetermined ceiling on the number of improvement cycles, candidate designs, supported modules or future capability expansions. Actual work remains subject to available compute, storage, network access, compatible APIs, evidence quality and explicit authorization.
+
+### Priority 39 — Infinity Evolution Engine (system-wide meta-evolution)
+
+**Purpose:** Let the owner give a natural-language instruction such as, “This feature is not working properly; analyse it completely and fully upgrade it.” JARVIS should then carry out a complete, evidence-led engineering workflow for the selected feature or engine, instead of merely suggesting a small patch.
+
+- [ ] **Universal target selection:** accept an owner-selected feature, module, engine, workflow, integration, backend component or project. Resolve the exact target and its dependencies; ask one focused clarification only when the target cannot be identified safely.
+- [ ] **Whole-system understanding:** inspect the relevant blueprint requirements, actual source code, architecture, dependency graph, configuration, tests, recent changes, diagnostics and documented limitations before proposing an upgrade. Distinguish implemented, partial, planned, broken and unverified behavior.
+- [ ] **Capability and gap mapping:** translate the owner's goal into observable capabilities; map current behavior against the desired behavior; identify missing functions, weak algorithms, bottlenecks, design flaws, compatibility gaps, repeated failures and duplicated responsibilities.
+- [ ] **Deep failure reconstruction:** connect to Priority 7 diagnostics and Priority 19 Auto Debug & Self-Repair. Reconstruct the evidence-backed event sequence, compare logs/build output/test traces and identify root causes; label hypotheses as hypotheses rather than facts.
+- [ ] **Architecture redesign:** when incremental repair is insufficient, propose a complete replacement or redesign of the selected subsystem, including interfaces, data flow, module boundaries, state handling, failure paths, privacy/security implications and migration strategy.
+- [ ] **Multiple candidate solutions:** research and generate multiple materially different designs or algorithms where useful; compare them using explicit criteria such as correctness, reliability, latency, resource use, maintainability, compatibility, privacy and total operating cost.
+- [ ] **Research-backed engineering:** use the Internet Evolution Engine for current documentation, standards, API behavior, release notes, security advisories and technical evidence. Prefer primary sources; retain source URLs, publication/update dates and retrieval timestamps.
+- [ ] **Isolated experimentation:** create disposable test workspaces or feature branches; build prototypes and run simulations/benchmarks without overwriting the working project. Keep experiments reproducible and record their inputs, versions and results.
+- [ ] **Iterative evolution loop:** repeat analyse → design → prototype → test → compare → refine as long as further useful improvement can be demonstrated and resources permit. Do not impose a fixed number of candidate designs or iterations in the architecture.
+- [ ] **Evidence-based selection:** compare candidate versions against a recorded baseline and agreed acceptance criteria. Reject changes that merely look more complex or produce no measurable benefit; report trade-offs and uncertainty.
+- [ ] **End-to-end implementation planning:** produce a file-by-file change plan, dependency/migration notes, test matrix, rollback plan and estimated resource needs before implementation.
+- [ ] **Code-generation and repair coordination:** prepare complete, coherent code changes for the selected JARVIS workspace; reuse existing modules and shared services instead of creating duplicate engines, stores, permission paths or network clients.
+- [ ] **Self-evolution:** allow the Infinity Evolution Engine to analyse and improve its own non-protected algorithms, planners, evaluators, retrieval methods and modular architecture. Every version must be versioned and evaluated against a protected baseline.
+- [ ] **Protected trust foundation:** the engine must not weaken, remove or bypass its own authorization, privacy, security, audit, test, rollback or approval controls as a way to claim improvement. Changes to these trust controls require separate explicit owner/developer review.
+- [ ] **Cross-engine evolution:** support coordinated upgrades across multiple selected JARVIS engines when dependencies require it. Build a dependency-aware plan, upgrade in compatible stages and run cross-module regression tests.
+- [ ] **Performance intelligence:** maintain versioned baselines and trend reports for task success, factual accuracy, failure rate, recovery rate, latency, resource consumption, compatibility and owner-rated usefulness. Do not optimize one metric by silently damaging another.
+- [ ] **Regression and adversarial testing:** include unit, integration, end-to-end, compatibility, negative, boundary, malformed-input, permission-denial, offline and recovery tests as relevant. Add a regression test for every confirmed defect where practical.
+- [ ] **Staged promotion:** present the proposed diff, affected files, rationale, evidence, test results, known risks and remaining gaps. Require explicit authorization before applying code/configuration changes to protected or live project state, merging, releasing or deploying.
+- [ ] **Rollback and recovery:** create a verified checkpoint before each authorized change; retain the last known-good version; automatically stop promotion and offer rollback when required checks fail. Never label a partial or untested change successful.
+- [ ] **Learning from outcomes:** store owner-approved, privacy-minimized engineering lessons: what failed, root cause, selected fix, rejected alternatives, test evidence and outcome. Reuse lessons only when their context and version compatibility match.
+- [ ] **Capability expansion:** use versioned plugin/module interfaces so future algorithms, model providers, tools and engineering methods can be added without redesigning the entire application. Discover and report unavailable dependencies rather than pretending they exist.
+- [ ] **Resource-aware execution:** schedule intensive research/build/test jobs according to device capability, battery, storage, network, backend quota and owner settings. Resume safely after interruption and report work that could not be completed.
+- [ ] **Owner command interface:** support plain-language requests to inspect, upgrade, compare, test, explain, pause or roll back a selected feature. Provide concise progress checkpoints and a final plain-language report.
+- [ ] **Auditability:** maintain an append-only, privacy-minimized evolution journal containing target, baseline version, requirements, evidence, candidate designs, changed files, test results, approvals, promotion status and rollback outcome. Redact secrets and provide owner review/export/deletion controls.
+- [ ] **No false claims:** distinguish proposal, prototype, code-written, test-passed, merged, released and device-verified states. Blueprint presence, generated code or a green compile alone is not proof of full capability.
+
+### Priority 39A — Internet Evolution Engine (research-system evolution subsystem)
+
+The Internet Evolution Engine is a dedicated research capability that the Infinity Evolution Engine can inspect, redesign and upgrade independently. It is not merely a web-search button: it improves how JARVIS discovers, retrieves, verifies, compares and refreshes information from the internet.
+
+- [ ] **Research-intent understanding:** convert broad or ambiguous questions into structured research goals, sub-questions, constraints, required evidence and an explicit freshness target.
+- [ ] **Adaptive search planning:** generate and refine search queries; select suitable search providers and source types; use follow-up searches when the first results are weak, incomplete, stale or contradictory.
+- [ ] **Multi-source discovery:** retrieve relevant primary sources, official documentation, standards, research papers, datasets and reputable secondary analysis. Expand through relevant references and citations when useful.
+- [ ] **Source intelligence:** assess authority, expertise, provenance, publication date, update date, methodology, directness, conflicts of interest and relevance. A domain reputation score must not replace claim-level verification.
+- [ ] **Claim-evidence graph:** break reports into individual factual claims and connect each claim to supporting, contradicting or qualifying evidence, with source location and date.
+- [ ] **Cross-source verification:** compare independent sources, detect copied/derivative reporting, identify disagreement and distinguish consensus from unresolved disputes. Never treat repeated copies of one claim as independent confirmation.
+- [ ] **Freshness and change detection:** identify outdated pages, superseded documentation, changed APIs and newer evidence; show the as-of date and recheck time for time-sensitive conclusions.
+- [ ] **Deep page understanding:** extract relevant sections, tables, metadata and document structure from supported pages while preserving source context; handle inaccessible, malformed or paywalled sources honestly.
+- [ ] **Research quality scoring:** evaluate coverage, source diversity, evidence strength, recency, contradiction handling, citation completeness and answer relevance. Expose the reasons behind low-confidence results.
+- [ ] **Research self-evaluation:** compare completed research with known-answer test sets, owner feedback and later-confirmed outcomes; identify search-planning and verification weaknesses and propose improvements.
+- [ ] **Provider and method evolution:** allow Infinity Evolution Engine to compare search providers, retrieval/ranking methods, parsing approaches and research workflows in isolated benchmarks, then propose a versioned upgrade.
+- [ ] **Knowledge handoff:** send only verified, sourced and appropriately scoped findings to Priority 4 memory, Priority 17 scheduled learning and Priority 22 knowledge/evidence orchestration. Preserve provenance, timestamps, confidence and expiry/freshness metadata.
+- [ ] **Contradiction and correction workflow:** when new evidence conflicts with stored knowledge, retain the old record, mark the conflict, investigate and update only after verification; preserve an audit trail and support correction.
+- [ ] **Research output modes:** produce concise answers, deep-dive reports, comparisons, technical investigations and source-backed recommendations, with citations placed next to supported claims.
+- [ ] **Safe and respectful retrieval:** follow applicable access controls, robots/terms restrictions, rate limits, copyright limits and privacy requirements. Do not bypass paywalls, authentication, CAPTCHAs or access restrictions; do not harvest private data.
+- [ ] **Resilient operation:** use bounded retries, caching where permitted, provider fallback and graceful offline/degraded states. Clearly report when the internet or a source is unavailable.
+- [ ] **No fabricated evidence:** never invent URLs, quotations, source dates, search results, citations or verification. Mark unsupported claims as unverified and state when no adequate source was found.
+
+### Relationship to existing priorities and anti-duplication rules
+
+- Priority 17 remains the owner-configured learning and scheduled-research foundation.
+- Priority 19 remains the diagnostic, failure-analysis and controlled self-repair foundation.
+- Priority 22 remains the reasoning, knowledge/evidence and orchestration foundation.
+- Priority 34 and Priority 37 remain engineering/R&D and research-lab capability foundations.
+- Priority 39 coordinates and evolves these existing capabilities; it must not create competing memory stores, duplicate search clients, duplicate repair pipelines or parallel permission systems.
+- Priority 39A provides the research methods and evidence quality that Priority 39 uses when upgrading internet/research functionality.
+- All changes apply only to the explicitly selected JARVIS workspace. The separate Even project must remain untouched unless the owner explicitly selects it as a different project.
+
+### Acceptance and verification criteria
+
+- [ ] Given an owner request to fully upgrade a named feature, JARVIS identifies the correct module, inspects blueprint and code, establishes a baseline and returns an evidence-backed gap report.
+- [ ] Given a feature with a confirmed defect, JARVIS reconstructs the failure from available evidence, identifies the root cause or clearly states uncertainty, and proposes a targeted regression test.
+- [ ] For a feature needing redesign, JARVIS compares multiple candidate architectures using declared metrics and reproducible test evidence.
+- [ ] Iterative improvement can continue beyond any fixed cycle count while useful gains, resources and owner authorization remain available; it stops when no safe, measurable improvement is demonstrated or execution must pause.
+- [ ] Internet research tests cover primary-source preference, source diversity, copied-source detection, stale pages, contradictory claims, missing citations, malformed pages, unavailable providers and offline behavior.
+- [ ] Every stored research fact retains source provenance, retrieval time, freshness information and confidence; corrections preserve history.
+- [ ] A proposed upgrade cannot bypass approval, alter protected trust controls, overwrite the working version or deploy itself without the required authorization.
+- [ ] Failed tests block promotion; rollback restores the verified prior state; reports accurately distinguish code presence, CI success, release and Poco M4 Pro 4G device verification.
+- [ ] Verify privacy minimization, secret redaction, data deletion/export controls, access boundaries, resource limits and regression behavior.
+- [ ] Blueprint inclusion is not implementation evidence. Each capability requires code, focused tests, integration/regression checks, CI evidence and target-device verification where applicable.
