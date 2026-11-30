@@ -1480,3 +1480,14 @@ JARVIS only; the separate Even project remains untouched.
 - Specified source-aware internet research, claim/evidence tracking, freshness, contradiction handling, provider/method evaluation, verified knowledge handoff and research-quality testing.
 - **Status: blueprint only.** No application/backend code was changed, no implementation is claimed, and no PR was merged. Implementation, automated tests, CI and Poco M4 Pro 4G verification remain pending.
 - Separate Even project remains untouched.
+
+
+## Blueprint enhancement — Limitless Intelligence Architecture (2026-12-01)
+
+- Expanded Priority 39 in `JARVIS_MASTER_BLUEPRINT.md` with the foundational **Limitless Intelligence Architecture** objective.
+- Added the eight requested pillars: Intelligence Expansion, Capability Expansion, Technology Independence, Self-Improvement, Resource Intelligence, Knowledge Expansion, Compatibility Expansion and Future Readiness.
+- Added **Innovation & Invention**, open-ended discovery, evidence-based adoption, honest capability-state labels and explicit safeguards against bypassing consent, privacy, security, audit, tests, rollback or platform/legal restrictions.
+- Clarified that “limitless” is an aspirational architecture direction, not a promise of literally unlimited resources, access, autonomy or guaranteed outcomes.
+- Kept this as an extension of Priority 39; no duplicate engine or M-module ownership was created.
+- **Status: blueprint only.** No Android/backend implementation, automated tests, CI run, APK build or Poco M4 Pro 4G device verification is claimed for this enhancement. PR #79 remains a draft and has not been merged.
+- JARVIS only; the separate Even project remains untouched.
