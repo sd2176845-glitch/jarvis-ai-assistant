@@ -1166,3 +1166,8 @@ These eight modules are approved for the JARVIS product roadmap. The Android app
 - Offline catalogue browsing must work without Wi-Fi; online research, cloud agents and connected devices must clearly report when unavailable.
 - Do not claim a true holographic display, validated digital twin, autonomous physical robot control or smart-home compatibility without the required hardware and tests.
 - Keep all changes inside the JARVIS repository; do not modify Even.
+
+
+## Decision addition — 2026-12-02: JARVIS INFINITY CONTINUITY SYSTEM
+
+The owner approved a digital-survival and cross-device continuity concept. Canonical requirements are recorded in `JARVIS_MASTER_BLUEPRINT_CONSOLIDATED.md` under “Approved architecture expansion — JARVIS INFINITY CONTINUITY SYSTEM”. Ownership is M01 (identity/recovery access), M09 (canonical memory and encrypted backup), M14 (reliability/restore), M16 (supported cross-device/browser handoff) and M17 (hosted runtime/resilience). This is **planned documentation only**, not implemented or verified. Preserve the stated authentication, encryption, platform, provider and availability boundaries; do not create duplicate modules or claim that a destroyed phone can autonomously transfer itself to arbitrary hardware.
