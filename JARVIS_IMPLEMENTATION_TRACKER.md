@@ -1480,3 +1480,11 @@ JARVIS only; the separate Even project remains untouched.
 - **Boundaries:** requires separately hosted services and encrypted owner-approved backups; requires authentication and revocable sessions; browser access cannot bypass device/OS restrictions or provide unrestricted control; availability is not guaranteed if all independent services/backups are unavailable.
 - **Acceptance coverage:** clean-device recovery, lost-device revocation, backup integrity, interrupted restore/rollback, stale-backup warning, failover, offline/degraded operation, cross-device consistency and owner export/deletion.
 - **Anti-duplication:** uses existing M01/M09/M14/M16/M17 owners; no new M-number or duplicate identity/memory/device-control subsystem. JARVIS only; Even untouched.
+
+
+## 2026-12-02 — Offline-mode clarification for JARVIS INFINITY CONTINUITY SYSTEM
+
+- **Decision:** clarify that internet-independent operation is limited to capabilities explicitly provisioned to run locally on a supported device. The hosted canonical identity/memory, remote AI, cloud backup, cross-device sync and remote handoff cannot be reached while disconnected.
+- **Required behavior:** expose a clear local-only/offline/degraded state; queue only safe, explicitly approved pending updates if supported; reconcile conflicts and show sync status after reconnect. Do not imply cloud continuity without connectivity.
+- **Status:** PLANNED — documentation only. No app/backend/cloud/browser code or offline execution path was implemented or tested by this clarification.
+- **Anti-duplication:** clarification belongs to existing M01/M09/M14/M16/M17 ownership; no new module. JARVIS only; Even untouched.
