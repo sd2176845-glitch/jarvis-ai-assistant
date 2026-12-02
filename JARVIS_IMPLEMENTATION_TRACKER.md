@@ -1470,3 +1470,13 @@ JARVIS only; the separate Even project remains untouched.
 
 - Live M16 device/collaboration sync, M17 private wireless or satellite-provider service, M18 physical robotics hardware control, and M19 real booking/payment transactions remain provider-, account-, hardware- or permission-dependent. The current code offers safe local/manual handoffs only; it does not claim those external integrations are complete.
 - JARVIS only. The separate Even project remains untouched.
+
+
+## 2026-12-02 — JARVIS INFINITY CONTINUITY SYSTEM approved for blueprint
+
+- **Decision:** record the owner's concept that JARVIS must remain recoverable and accessible when its primary phone is lost, destroyed or replaced, and should be reachable from another supported device without requiring the Android APK on every secondary device.
+- **Canonical owners:** M01 identity/authentication/revocation; M09 canonical memory and encrypted backup; M14 recovery readiness, restore journal and rollback; M16 authenticated cross-device/browser handoff; M17 hosted runtime and service resilience.
+- **Status:** PLANNED — documentation only. No Android app, backend, cloud hosting, browser client, replication, backup or failover code was changed or tested in this update.
+- **Boundaries:** requires separately hosted services and encrypted owner-approved backups; requires authentication and revocable sessions; browser access cannot bypass device/OS restrictions or provide unrestricted control; availability is not guaranteed if all independent services/backups are unavailable.
+- **Acceptance coverage:** clean-device recovery, lost-device revocation, backup integrity, interrupted restore/rollback, stale-backup warning, failover, offline/degraded operation, cross-device consistency and owner export/deletion.
+- **Anti-duplication:** uses existing M01/M09/M14/M16/M17 owners; no new M-number or duplicate identity/memory/device-control subsystem. JARVIS only; Even untouched.
