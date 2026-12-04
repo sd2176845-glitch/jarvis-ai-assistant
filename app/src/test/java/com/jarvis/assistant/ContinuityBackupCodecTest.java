@@ -141,7 +141,7 @@ public class ContinuityBackupCodecTest {
         byte[] valid = ContinuityBackupCodec.encrypt(
                 "payload".getBytes(StandardCharsets.UTF_8), PASSWORD);
         int headerLength = 39;
-        for (int length = 0; length < headerLength + 16; length++) {
+        for (int length = 0; length <= headerLength + 16; length++) {
             byte[] truncated = Arrays.copyOf(valid, length);
             try {
                 ContinuityBackupCodec.decrypt(truncated, PASSWORD);
