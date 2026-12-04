@@ -365,7 +365,7 @@ public final class ContinuityBackupActivity extends Activity {
     }
 
     private static void clear(char[] value) {
-        if (value != null) java.util.Arrays.fill(value, '\u0000');
+        if (value != null) java.util.Arrays.fill(value, (char) 0);
     }
 
     private void toast(String message) {
