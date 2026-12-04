@@ -25,6 +25,8 @@ import java.nio.charset.StandardCharsets;
 import java.text.SimpleDateFormat;
 import java.util.Date;
 import java.util.Locale;
+import java.util.LinkedHashMap;
+import java.util.Map;
 
 /**
  * M09/M14 first portable continuity slice.
@@ -268,10 +270,6 @@ public final class ContinuityBackupActivity extends Activity {
     }
 
     private static final String RESTORE_JOURNAL_KEY = "continuity_restore_journal_v1";
-    private static final String[] RESTORE_KEYS = new String[]{
-            "notes", "jarvis_notes", "memory_timeline_v1",
-            "memory_graph_v1", "idea_versions_v1"
-    };
 
     private void confirmRestore() {
         if (pendingRestoreData == null) {
@@ -286,8 +284,8 @@ public final class ContinuityBackupActivity extends Activity {
             String ideas = pendingRestoreData.getString("ideaVersions");
 
             JSONObject journal = new JSONObject();
-            journal.put("version", 1);
-            journal.put("state", "PREPARED");
+            journal.put("version", ContinuityRestoreJournalRules.VERSION);
+            journal.put("state", ContinuityRestoreJournalRules.PREPARED);
             journal.put("before", captureCurrentMemory());
             if (!preferences.edit().putString(RESTORE_JOURNAL_KEY, journal.toString()).commit()) {
                 throw new IllegalStateException("Could not create a restore checkpoint.");
@@ -303,7 +301,7 @@ public final class ContinuityBackupActivity extends Activity {
                     .commit();
             if (!saved) throw new IllegalStateException("Local memory store rejected the restore.");
 
-            journal.put("state", "COMMITTED");
+            journal.put("state", ContinuityRestoreJournalRules.COMMITTED);
             if (!preferences.edit().putString(RESTORE_JOURNAL_KEY, journal.toString()).commit()) {
                 throw new IllegalStateException("Could not finalize the restore journal.");
             }
@@ -323,7 +321,7 @@ public final class ContinuityBackupActivity extends Activity {
 
     private JSONObject captureCurrentMemory() throws Exception {
         JSONObject before = new JSONObject();
-        for (String key : RESTORE_KEYS) {
+        for (String key : ContinuityRestoreJournalRules.keys()) {
             JSONObject entry = new JSONObject();
             boolean present = preferences.contains(key);
             entry.put("present", present);
@@ -333,24 +331,56 @@ public final class ContinuityBackupActivity extends Activity {
         return before;
     }
 
+    private ContinuityRestoreJournalRules.Plan parseRestorePlan(JSONObject journal) throws Exception {
+        JSONObject rawBefore = journal.optJSONObject("before");
+        Map<String, ContinuityRestoreJournalRules.Entry> before = null;
+        if (rawBefore != null) {
+            before = new LinkedHashMap<>();
+            java.util.Iterator<String> keys = rawBefore.keys();
+            while (keys.hasNext()) {
+                String key = keys.next();
+                JSONObject entry = rawBefore.optJSONObject(key);
+                if (entry == null) {
+                    before.put(key, null);
+                    continue;
+                }
+                Object presentField = entry.opt("present");
+                if (!(presentField instanceof Boolean)) {
+                    before.put(key, null);
+                    continue;
+                }
+                boolean present = ((Boolean) presentField).booleanValue();
+                Object valueField = entry.opt("value");
+                if (present && !(valueField instanceof String)) {
+                    before.put(key, null);
+                    continue;
+                }
+                String value = present ? (String) valueField : null;
+                before.put(key, new ContinuityRestoreJournalRules.Entry(present, value));
+            }
+        }
+        return ContinuityRestoreJournalRules.evaluate(
+                journal.optInt("version", -1), journal.optString("state", null), before);
+    }
+
+    private boolean applyRollback(ContinuityRestoreJournalRules.Plan plan) {
+        if (plan.action != ContinuityRestoreJournalRules.Action.ROLLBACK) return false;
+        SharedPreferences.Editor editor = preferences.edit();
+        for (String key : ContinuityRestoreJournalRules.keys()) {
+            ContinuityRestoreJournalRules.Entry entry = plan.before.get(key);
+            if (entry.present) editor.putString(key, entry.value);
+            else editor.remove(key);
+        }
+        return editor.commit();
+    }
+
     private boolean rollbackFromJournal() {
         try {
             String raw = preferences.getString(RESTORE_JOURNAL_KEY, null);
             if (raw == null) return true;
-            JSONObject journal = new JSONObject(raw);
-            if (journal.optInt("version", -1) != 1
-                    || !"PREPARED".equals(journal.optString("state"))) return false;
-            JSONObject before = journal.getJSONObject("before");
-            SharedPreferences.Editor editor = preferences.edit();
-            for (String key : RESTORE_KEYS) {
-                JSONObject entry = before.getJSONObject(key);
-                if (entry.optBoolean("present", false)) {
-                    editor.putString(key, entry.getString("value"));
-                } else {
-                    editor.remove(key);
-                }
-            }
-            if (!editor.commit()) return false;
+            ContinuityRestoreJournalRules.Plan plan =
+                    parseRestorePlan(new JSONObject(raw));
+            if (!applyRollback(plan)) return false;
             return preferences.edit().remove(RESTORE_JOURNAL_KEY).commit();
         } catch (Exception ignored) {
             return false;
@@ -361,29 +391,17 @@ public final class ContinuityBackupActivity extends Activity {
         String raw = preferences.getString(RESTORE_JOURNAL_KEY, null);
         if (raw == null) return null;
         try {
-            JSONObject journal = new JSONObject(raw);
-            if (journal.optInt("version", -1) != 1) {
-                return "A restore journal needs attention. Current memory was left unchanged.";
+            ContinuityRestoreJournalRules.Plan plan =
+                    parseRestorePlan(new JSONObject(raw));
+            if (plan.action == ContinuityRestoreJournalRules.Action.CLEANUP) {
+                return preferences.edit().remove(RESTORE_JOURNAL_KEY).commit()
+                        ? "A completed restore was finalized after an earlier interruption."
+                        : "A completed restore is safe; journal cleanup will retry next time.";
             }
-            String state = journal.optString("state");
-            if ("COMMITTED".equals(state)) {
-                preferences.edit().remove(RESTORE_JOURNAL_KEY).commit();
-                return "A completed restore was finalized after an earlier interruption.";
+            if (plan.action == ContinuityRestoreJournalRules.Action.BLOCK) {
+                return "A restore journal could not be verified. Current memory was left unchanged.";
             }
-            if (!"PREPARED".equals(state)) {
-                return "A restore journal has an unknown state. Current memory was left unchanged.";
-            }
-            JSONObject before = journal.getJSONObject("before");
-            SharedPreferences.Editor editor = preferences.edit();
-            for (String key : RESTORE_KEYS) {
-                JSONObject entry = before.getJSONObject(key);
-                if (entry.optBoolean("present", false)) {
-                    editor.putString(key, entry.getString("value"));
-                } else {
-                    editor.remove(key);
-                }
-            }
-            if (!editor.commit()) {
+            if (!applyRollback(plan)) {
                 return "Restore rollback could not finish. Reopen this screen to retry.";
             }
             if (!preferences.edit().remove(RESTORE_JOURNAL_KEY).commit()) {

@@ -1522,3 +1522,13 @@ JARVIS only; the separate Even project remains untouched.
 - **Scope:** journal covers only the five existing notes/timeline/knowledge-graph/idea-version preference keys. It does not include credentials, sessions, contacts, conversations, device settings or unrelated preferences.
 - **Validation:** source update committed as 124fa3a405b3c514c5d7f19492bf2d0d8b559c52. Exact-head CI has been triggered; do not mark this increment validated until Android unit tests and APK build pass. Device-level interruption testing remains pending.
 - **Next:** verify the APK on a clean replacement install, test normal restore and simulated interruption/rollback on-device, then consider authenticated cloud sync and lost-device revocation under M01/M16/M17. JARVIS only; Even untouched.
+
+
+## 2026-12-04 — Infinity Continuity: dedicated restore-journal tests
+
+- Added `ContinuityRestoreJournalRules`, a pure-Java decision layer shared by the Android restore/recovery activity and JVM tests.
+- Added focused tests for PREPARED rollback decisions, exact prior-value and key-presence preservation, COMMITTED cleanup without rollback, unsupported versions/states, incomplete snapshots, unexpected keys and invalid present-value entries.
+- Wired both startup recovery and in-process rollback through the tested decision layer. PREPARED journals must contain the complete five-key allowlist; malformed or unknown journals fail closed without memory writes. COMMITTED journals only trigger cleanup.
+- **Automated validation:** pending exact-head GitHub Actions run. No test/build success is claimed until CI completes.
+- **Physical-device verification:** still pending by owner decision; no device testing performed.
+- JARVIS only; the separate Even project remains untouched.
