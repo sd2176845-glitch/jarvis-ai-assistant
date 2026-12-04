@@ -1599,6 +1599,19 @@ JARVIS only; the separate Even project remains untouched.
 - Reused the same helper for restore input buffers and passphrase arrays; Activity destruction still clears any retained passphrase and preview references.
 - Added JVM tests for character-buffer wiping, byte-buffer wiping and null-safe calls.
 - **Security boundary:** Java immutable `String` instances and internal cryptographic/provider copies cannot be reliably zeroed by this helper. This is best-effort in-process buffer hygiene, not secure memory erasure or proof against memory dumps.
-- **Automated validation:** pending exact-head GitHub Actions run; no test/build success is claimed yet.
+- **Automated validation:** exact-head GitHub Actions runs #1545 (ID `47328945077`) and #1546 (ID `47328961088`) completed successfully for PR #87 head `4785ca8d8bda1554308c83b8c9362673d0042170`; debug APK build and artifact upload passed.
+- **Physical-device verification:** deferred by owner decision; no Poco testing performed.
+- JARVIS only; the separate Even project remains untouched.
+
+
+## 2026-12-04 — M14: bounded continuity backup import buffer hygiene
+
+**Branch:** `feature/m14-bounded-backup-read`; PR #88.
+
+- Replaced the Activity-local `ByteArrayOutputStream` read path with pure-Java `ContinuityBackupInput`.
+- The reader enforces the existing maximum input size, wipes the scratch read buffer and accumulated encrypted-file bytes on success and failure, and wipes superseded arrays when growing its bounded accumulator.
+- Added JVM tests for exact reads, exact-limit acceptance, oversize rejection, null/invalid inputs and simulated read exceptions.
+- **Automated validation:** pending exact-head GitHub Actions completion. Do not mark this gate complete until the final PR head passes.
+- **Security boundary:** best-effort in-process buffer clearing only; this cannot erase VM/OS/provider copies or guarantee secure memory erasure.
 - **Physical-device verification:** deferred by owner decision; no Poco testing performed.
 - JARVIS only; the separate Even project remains untouched.
