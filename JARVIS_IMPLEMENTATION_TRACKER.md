@@ -1561,3 +1561,16 @@ JARVIS only; the separate Even project remains untouched.
 - Physical-device testing: remains deferred. No clean-install restore, Android process interruption or Poco device test has been performed in this batch.
 - Scope: no credentials, sessions, contacts, messages, conversation history or phone settings are imported. No cloud sync, browser client, lost-device revocation or hosted failover is implemented.
 - JARVIS only; the separate Even project remains untouched.
+
+
+## 2026-12-04 — Infinity Continuity: restore transaction failure gate
+
+**Branch:** `feature/continuity-restore-transaction-tests` (based on main `978418a4aa332bbd90e934516f2c95791e1fca8d`).
+
+- **M14 — Transaction coordinator:** added `ContinuityRestoreTransaction` and wired `ContinuityBackupActivity.confirmRestore()` through its explicit checkpoint → replacement → commit-marker → journal-cleanup phases.
+- **Failure handling:** a failed checkpoint prevents replacement; replacement failure attempts rollback; failed rollback leaves recovery pending; an ambiguous COMMITTED-marker write is not guessed or destructively rolled back; a failed cleanup leaves the completed restore committed and retries cleanup on next open.
+- **Automated tests:** added deterministic injected-failure tests for checkpoint failure, replacement/partial-write failure, rollback failure, ambiguous commit failure, cleanup failure and the successful path.
+- **Important validation boundary:** these JVM tests exercise the transaction coordinator and injected persistence outcomes. They do not simulate Android process death, prove SharedPreferences disk durability, or replace Poco device interruption testing.
+- **CI/build:** pending exact-head Actions run. Do not claim validation until the latest PR head passes Android unit tests and debug APK build.
+- **Physical-device testing:** remains deferred by owner decision.
+- **Scope:** only the existing allowlisted notes/timeline/knowledge-graph/idea-version restore is affected. No cloud sync, browser client, lost-device revocation or hosted failover is added. JARVIS only; Even untouched.
