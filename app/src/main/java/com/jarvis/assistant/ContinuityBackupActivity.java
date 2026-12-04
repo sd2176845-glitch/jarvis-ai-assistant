@@ -511,18 +511,8 @@ public final class ContinuityBackupActivity extends Activity {
     }
 
     private byte[] readBounded(Uri uri) throws Exception {
-        try (InputStream input = getContentResolver().openInputStream(uri);
-             ByteArrayOutputStream output = new ByteArrayOutputStream()) {
-            if (input == null) throw new IllegalStateException("Selected backup cannot be opened.");
-            byte[] buffer = new byte[8192];
-            int count;
-            while ((count = input.read(buffer)) != -1) {
-                if (output.size() + count > MAX_READ_BYTES) {
-                    throw new IllegalArgumentException("Backup file exceeds the 5 MB limit.");
-                }
-                output.write(buffer, 0, count);
-            }
-            return output.toByteArray();
+        try (InputStream input = getContentResolver().openInputStream(uri)) {
+            return ContinuityBackupInput.readBounded(input, MAX_READ_BYTES);
         }
     }
 
