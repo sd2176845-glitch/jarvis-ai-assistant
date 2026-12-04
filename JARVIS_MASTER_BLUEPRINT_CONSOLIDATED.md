@@ -747,3 +747,45 @@ These are partial capability increments, not blanket completion of their modules
 - PR #76 merged M01 consent enforcement, M02 text-only Human Intelligence, M06 reviewed communication handoffs and owner-confirmed SMS, M13 encrypted-evidence integrity verification, M14 allowlisted checkpoint/restore/rollback, M16 integration-summary sharing, M17 read-only connectivity readiness, M18 safe scenario comparison and M19 collaborative-plan sharing.
 - Post-merge main commit `f346fe2b7d66f9281d03515c0f58c5c1eed8d1df` passed Actions run #1445: backend tests, Android unit tests, debug APK build and artifact upload.
 - These are partial increments, not blanket module completion. Physical-device verification remains pending. Live sync, satellite/private-network provider connections, physical robotics control and real booking/payment remain unimplemented.
+
+
+## Approved architecture expansion — JARVIS INFINITY CONTINUITY SYSTEM (2026-12-02)
+
+**Status: PLANNED — blueprint only.** This entry records the owner's requested digital-survival and cross-device continuity concept. It does not claim that cloud hosting, device migration, automatic failover, browser access or restore is implemented.
+
+**Product goal:** JARVIS should not depend on one physical phone for its identity and continued availability. If the primary phone is lost, damaged or replaced, the owner should be able to reach the same JARVIS identity from another supported device and recover the approved assistant state without installing the Android APK on every secondary device.
+
+### Canonical ownership and responsibilities
+
+- **M01 — Owner Identity, Access & Privacy:** one owner identity across supported devices; secure sign-in and session revocation; trusted-device registration; recovery verification; guest/secondary-device access boundaries; revoke lost devices and sessions. Never treat possession of a network connection as authorization.
+- **M09 — Personal Memory, Knowledge Vault & Timeline:** one canonical, owner-controlled memory/knowledge store; encrypted backup and version history; integrity checks; restore of approved conversations, preferences and assistant configuration; selective restore and deletion controls. Do not silently copy secrets or sensitive data.
+- **M14 — Diagnostics, Reliability & Controlled Recovery:** continuity health checks, backup freshness and restore-readiness reporting; recovery checkpoints and journal; interrupted-restore handling; rollback and post-restore validation; clear status when recovery is incomplete. No silent APK/source modification or arbitrary repair.
+- **M16 — Connected Ecosystem, Smart Environment & Collaboration:** supported-device registration and cross-device session handoff; a browser-based secondary-device interface where technically supported; synchronized interaction state through authenticated interfaces; owner-visible device list and revocation. A browser session is not equivalent to unrestricted control of the secondary phone.
+- **M17 — Platform, Resource & Connectivity Intelligence:** hosted/remote JARVIS runtime option and resilient service architecture; primary-phone-independent availability; health monitoring and bounded failover between supported hosting/runtime endpoints; offline/local fallback where available; clear online/offline/degraded status. A phone cannot create internet access or migrate itself to arbitrary hardware without a reachable service and compatible client/runtime.
+
+### Required behavior
+
+1. **Primary-device loss:** loss, destruction, reset or replacement of the primary phone must not by itself erase the canonical JARVIS identity or the separately stored, encrypted and owner-approved state.
+2. **Continue elsewhere:** from another supported phone, tablet or computer, the owner can open the approved browser interface or install the supported client, authenticate and resume the same JARVIS identity.
+3. **Consistent identity:** personality configuration, approved memory, knowledge, preferences and continuity history resolve from the canonical account-backed services rather than being trapped only in the old phone's local storage.
+4. **Recovery:** restore only validated, compatible and owner-authorized data; verify integrity and schema/version compatibility; preserve a recovery journal and report skipped or failed items.
+5. **Session safety:** the owner can revoke the lost phone, invalidate its sessions and re-register a replacement device. Recovery must not bypass authentication, Android security, app protections or another person's device controls.
+6. **Service resilience:** use independently stored encrypted backups and redundant service components where practical; test backup restoration and service failover rather than assuming replication alone proves recoverability.
+7. **Internet-independent local mode:** when internet is unavailable, a supported device may continue only the capabilities whose models, data, permissions and runtime are already available locally. Clearly distinguish local-only operation from the hosted canonical core: remote AI, cloud memory updates, cross-device synchronization, hosted backups and remote handoff remain unavailable until connectivity returns. Queue only explicitly safe, non-sensitive pending updates for later sync, with conflict handling and owner-visible sync status; never imply that a disconnected device can reach the cloud.
+8. **Graceful degradation:** if internet, hosting, authentication or a provider is unavailable, explain what remains usable locally and what cannot be reached. Never claim uninterrupted availability.
+9. **No forced APK on every device:** secondary-device access may use a secure responsive web interface; features requiring Android APIs, local sensors, background services or privileged device integration remain unavailable unless a supported client and explicit platform authorization exist.
+
+### Security, privacy and technical constraints
+
+- Encrypt data in transit and at rest; keep keys and provider credentials out of the APK, browser code and Git history. Define key recovery and rotation before production use.
+- Apply least-privilege, owner-scoped authorization to every API and stored object; use short-lived sessions, revocation and audit events.
+- Separate JARVIS's hosted AI/runtime service from device-specific capabilities. Remote conversation access does not imply remote microphone, camera, files, calls, messages or system-control access.
+- Back up only owner-approved categories; provide inspect, export, retention and delete controls. Define backup expiry and deletion propagation.
+- Use versioned, integrity-checked backups; test restore on a clean replacement environment and test failure/rollback paths.
+- Document provider cost, availability, data-region, retention, rate-limit and account-dependency risks. Do not promise infinite uptime or survival if all independent copies, credentials or hosting providers are lost.
+- Fully independent operation without internet is not promised: local functions must be explicitly enumerated and provisioned on-device; the canonical cloud identity/memory and remote AI remain unreachable while disconnected.
+- Browser access requires a reachable hosted service and supported browser. It cannot guarantee complete control of another phone or bypass its operating-system restrictions.
+- **Acceptance tests:** internet disconnected with local-only capability matrix; reconnect and safe queued-sync/conflict handling; primary-phone unavailable; replacement-device sign-in; lost-device session revocation; clean-device restore; backup corruption detection; interrupted restore and rollback; stale-backup warning; service-endpoint failover; offline/degraded behavior; cross-device memory consistency; owner data export/deletion; and proof that no secondary device gains access without authentication.
+- **Completion rule:** mark each sub-feature separately as code-present, CI-verified and device/service-verified. A blueprint entry, cloud account, backup button or successful login alone is not completion.
+
+**Anti-duplication:** this is a coordinated capability across the existing M01/M09/M14/M16/M17 owners, not a new M-number, second memory database, second identity system or duplicate device-control engine. JARVIS only; the separate Even project remains untouched.
