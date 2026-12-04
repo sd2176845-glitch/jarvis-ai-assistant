@@ -276,43 +276,79 @@ public final class ContinuityBackupActivity extends Activity {
             toast("Restore data is no longer available. Verify the backup again.");
             return;
         }
-        boolean journalWritten = false;
         try {
-            String notes = pendingRestoreData.getString("notes");
-            String timeline = pendingRestoreData.getString("timeline");
-            String graph = pendingRestoreData.getString("knowledgeGraph");
-            String ideas = pendingRestoreData.getString("ideaVersions");
+            final String notes = pendingRestoreData.getString("notes");
+            final String timeline = pendingRestoreData.getString("timeline");
+            final String graph = pendingRestoreData.getString("knowledgeGraph");
+            final String ideas = pendingRestoreData.getString("ideaVersions");
 
-            JSONObject journal = new JSONObject();
+            final JSONObject journal = new JSONObject();
             journal.put("version", ContinuityRestoreJournalRules.VERSION);
             journal.put("state", ContinuityRestoreJournalRules.PREPARED);
             journal.put("before", captureCurrentMemory());
-            if (!preferences.edit().putString(RESTORE_JOURNAL_KEY, journal.toString()).commit()) {
-                throw new IllegalStateException("Could not create a restore checkpoint.");
-            }
-            journalWritten = true;
 
-            boolean saved = preferences.edit()
-                    .putString("notes", notes)
-                    .putString("jarvis_notes", notes)
-                    .putString("memory_timeline_v1", timeline)
-                    .putString("memory_graph_v1", graph)
-                    .putString("idea_versions_v1", ideas)
-                    .commit();
-            if (!saved) throw new IllegalStateException("Local memory store rejected the restore.");
+            ContinuityRestoreTransaction.Result result =
+                    ContinuityRestoreTransaction.execute(
+                            new ContinuityRestoreTransaction.Persistence() {
+                @Override public boolean writePreparedJournal() {
+                    return preferences.edit()
+                            .putString(RESTORE_JOURNAL_KEY, journal.toString()).commit();
+                }
 
-            journal.put("state", ContinuityRestoreJournalRules.COMMITTED);
-            if (!preferences.edit().putString(RESTORE_JOURNAL_KEY, journal.toString()).commit()) {
-                throw new IllegalStateException("Could not finalize the restore journal.");
+                @Override public boolean applyReplacement() {
+                    return preferences.edit()
+                            .putString("notes", notes)
+                            .putString("jarvis_notes", notes)
+                            .putString("memory_timeline_v1", timeline)
+                            .putString("memory_graph_v1", graph)
+                            .putString("idea_versions_v1", ideas)
+                            .commit();
+                }
+
+                @Override public boolean markCommitted() {
+                    try {
+                        journal.put("state", ContinuityRestoreJournalRules.COMMITTED);
+                        return preferences.edit()
+                                .putString(RESTORE_JOURNAL_KEY, journal.toString()).commit();
+                    } catch (Exception error) {
+                        return false;
+                    }
+                }
+
+                @Override public boolean clearJournal() {
+                    return preferences.edit().remove(RESTORE_JOURNAL_KEY).commit();
+                }
+
+                @Override public boolean rollbackFromJournal() {
+                    return ContinuityBackupActivity.this.rollbackFromJournal();
+                }
+            });
+
+            switch (result) {
+                case RESTORED:
+                    status.setText("Selected memory restored. Sign in separately on this device.");
+                    toast("Memory restore completed.");
+                    break;
+                case RESTORED_CLEANUP_PENDING:
+                    status.setText("Memory was restored. Final journal cleanup will retry next time.");
+                    toast("Memory restore completed; cleanup is pending.");
+                    break;
+                case ROLLED_BACK:
+                    status.setText("Restore did not complete. Previous memory was restored.");
+                    toast("Restore failed safely; previous memory was recovered.");
+                    break;
+                case RECOVERY_PENDING:
+                    status.setText("Restore recovery is pending. Reopen Infinity Continuity to retry recovery.");
+                    toast("Restore stopped safely; recovery is pending.");
+                    break;
+                case CHECKPOINT_FAILED:
+                default:
+                    status.setText("A restore checkpoint could not be confirmed. No replacement was started.");
+                    toast("Restore could not start because checkpoint creation failed.");
+                    break;
             }
-            preferences.edit().remove(RESTORE_JOURNAL_KEY).commit();
-            status.setText("Selected memory restored. Sign in separately on this device.");
-            toast("Memory restore completed.");
         } catch (Exception e) {
-            boolean rolledBack = !journalWritten || rollbackFromJournal();
-            status.setText(rolledBack
-                    ? "Restore did not complete. Previous memory was preserved."
-                    : "Restore recovery is pending. Reopen Infinity Continuity to retry rollback.");
+            status.setText("Restore could not start. No memory replacement was attempted.");
             toast("Restore failed: " + safeMessage(e));
         } finally {
             clearPendingRestore();
