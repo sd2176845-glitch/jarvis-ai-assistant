@@ -184,10 +184,12 @@ public final class ContinuityBackupActivity extends Activity {
             status.setText("Backup cancelled: passphrase is unavailable.");
             return;
         }
+        byte[] plain = null;
+        byte[] encrypted = null;
         try {
             JSONObject snapshot = createSnapshot();
-            byte[] plain = snapshot.toString().getBytes(StandardCharsets.UTF_8);
-            byte[] encrypted = ContinuityBackupCodec.encrypt(plain, pendingCreatePassword);
+            plain = snapshot.toString().getBytes(StandardCharsets.UTF_8);
+            encrypted = ContinuityBackupCodec.encrypt(plain, pendingCreatePassword);
             try (OutputStream output = getContentResolver().openOutputStream(destination, "w")) {
                 if (output == null) throw new IllegalStateException("Selected destination cannot be written.");
                 output.write(encrypted);
@@ -195,12 +197,12 @@ public final class ContinuityBackupActivity extends Activity {
             }
             status.setText("Encrypted backup created. Keep the file and passphrase separately.");
             toast("Portable encrypted backup created.");
-            java.util.Arrays.fill(plain, (byte) 0);
-            java.util.Arrays.fill(encrypted, (byte) 0);
         } catch (Exception e) {
             status.setText("Backup failed. Existing JARVIS memory was not changed.");
             toast("Backup failed: " + safeMessage(e));
         } finally {
+            ContinuitySensitiveBuffer.wipe(plain);
+            ContinuitySensitiveBuffer.wipe(encrypted);
             clearCreatePassword();
         }
     }
@@ -263,8 +265,8 @@ public final class ContinuityBackupActivity extends Activity {
             toast("Backup verification failed: " + safeMessage(e));
             clearPendingRestore();
         } finally {
-            if (encrypted != null) java.util.Arrays.fill(encrypted, (byte) 0);
-            if (plain != null) java.util.Arrays.fill(plain, (byte) 0);
+            ContinuitySensitiveBuffer.wipe(encrypted);
+            ContinuitySensitiveBuffer.wipe(plain);
             clearRestorePassword();
         }
     }
@@ -555,7 +557,7 @@ public final class ContinuityBackupActivity extends Activity {
     }
 
     private static void clear(char[] value) {
-        if (value != null) java.util.Arrays.fill(value, (char) 0);
+        ContinuitySensitiveBuffer.wipe(value);
     }
 
     private void toast(String message) {
