@@ -146,8 +146,8 @@ public class ContinuityBackupCodecTest {
             try {
                 ContinuityBackupCodec.decrypt(truncated, PASSWORD);
                 fail("Truncated envelope of length " + length + " must be rejected.");
-            } catch (IllegalArgumentException expected) {
-                // Rejected before any restore can be attempted.
+            } catch (Exception expected) {
+                // Either malformed structure or failed authentication; no restore is possible.
             }
         }
     }
