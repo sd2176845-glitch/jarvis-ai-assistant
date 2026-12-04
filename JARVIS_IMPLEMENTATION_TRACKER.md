@@ -1532,3 +1532,15 @@ JARVIS only; the separate Even project remains untouched.
 - **Automated validation:** pending exact-head GitHub Actions run. No test/build success is claimed until CI completes.
 - **Physical-device verification:** still pending by owner decision; no device testing performed.
 - JARVIS only; the separate Even project remains untouched.
+
+
+## 2026-12-04 — Infinity Continuity: malformed backup-envelope test coverage
+
+**Branch:** `feature/continuity-backup-header-tests` (based on main commit `a6262d5968fd6000bdcb1865d55d9a59612ce47e`).
+
+- Added focused JVM tests for truncated/unsupported-version headers, KDF iteration counts below and above the accepted bounds, and invalid salt/IV length fields.
+- These tests exercise early rejection before expensive key derivation for invalid KDF parameters and malformed envelope metadata.
+- Existing round-trip, random salt/IV, wrong-passphrase, tamper, short-passphrase, magic and size tests remain unchanged.
+- **Automated validation:** exact-head GitHub Actions run #1508 (ID `47325183516`) passed on commit `96429f4a75aac134018b044d62a8df964b1f1018`; Android unit tests and debug APK build succeeded. This run validates the test-code commit; the tracker-only follow-up commit will receive its own CI run.
+- **Device verification:** not performed; remains deferred until the planned physical-testing phase.
+- JARVIS only; the separate Even project remains untouched.
