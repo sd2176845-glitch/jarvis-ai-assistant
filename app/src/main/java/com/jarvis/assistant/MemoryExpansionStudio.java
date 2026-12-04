@@ -46,7 +46,8 @@ final class MemoryExpansionStudio {
         String[] actions = {
                 "Knowledge Graph — manage nodes and links",
                 "Idea Evolution — save and review versions",
-                "Encrypted Digital Legacy Archive"
+                "Encrypted Digital Legacy Archive",
+                "INFINITY CONTINUITY — portable backup / restore"
         };
         new AlertDialog.Builder(activity)
                 .setTitle("JARVIS • Memory Expansion")
@@ -54,7 +55,8 @@ final class MemoryExpansionStudio {
                 .setItems(actions, (d, which) -> {
                     if (which == 0) showGraph(activity, prefs, onChanged);
                     else if (which == 1) showIdeas(activity, prefs, onChanged);
-                    else showArchive(activity, prefs, filesDir, onChanged);
+                    else if (which == 2) showArchive(activity, prefs, filesDir, onChanged);
+                    else activity.startActivity(new android.content.Intent(activity, ContinuityBackupActivity.class));
                 })
                 .setNegativeButton("Close", null)
                 .show();
