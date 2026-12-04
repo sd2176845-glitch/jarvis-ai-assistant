@@ -37,8 +37,8 @@ import java.util.Map;
 public final class ContinuityBackupActivity extends Activity {
     private static final int REQUEST_CREATE_BACKUP = 9401;
     private static final int REQUEST_OPEN_BACKUP = 9402;
-    private static final String FORMAT = "JARVIS_INFINITY_CONTINUITY";
-    private static final int SCHEMA_VERSION = 1;
+    private static final String FORMAT = ContinuityBackupSnapshotRules.FORMAT;
+    private static final int SCHEMA_VERSION = ContinuityBackupSnapshotRules.SCHEMA_VERSION;
     private static final int MAX_READ_BYTES = ContinuityBackupCodec.MAX_BACKUP_BYTES + 128;
 
     private SharedPreferences preferences;
@@ -414,12 +414,6 @@ public final class ContinuityBackupActivity extends Activity {
     }
 
     private void validateSnapshot(JSONObject snapshot) throws Exception {
-        if (!FORMAT.equals(snapshot.optString("format"))
-                || snapshot.optInt("schemaVersion", -1) != SCHEMA_VERSION
-                || snapshot.optLong("createdAt", 0L) <= 0L
-                || !getPackageName().equals(snapshot.optString("sourceAppId"))) {
-            throw new IllegalArgumentException("Backup identity or version is not supported.");
-        }
         JSONObject data = snapshot.optJSONObject("data");
         Map<String, Object> fields = new LinkedHashMap<>();
         boolean timelineValid = false;
