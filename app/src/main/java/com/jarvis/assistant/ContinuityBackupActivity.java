@@ -48,6 +48,7 @@ public final class ContinuityBackupActivity extends Activity {
     @Override protected void onCreate(Bundle state) {
         super.onCreate(state);
         preferences = getSharedPreferences("jarvis_preferences", MODE_PRIVATE);
+        String recoveryMessage = recoverPendingRestore();
         LinearLayout root = new LinearLayout(this);
         root.setOrientation(LinearLayout.VERTICAL);
         root.setPadding(28, 28, 28, 28);
@@ -81,7 +82,8 @@ public final class ContinuityBackupActivity extends Activity {
         root.addView(restore, restoreParams);
 
         status = new TextView(this);
-        status.setText("Backup contents: saved notes, personal timeline, knowledge graph and idea versions.");
+        status.setText(recoveryMessage != null ? recoveryMessage
+                : "Backup contents: saved notes, personal timeline, knowledge graph and idea versions.");
         status.setTextColor(0xFFFFFFFF);
         status.setTextSize(13);
         status.setPadding(0, 20, 0, 0);
@@ -265,18 +267,33 @@ public final class ContinuityBackupActivity extends Activity {
         }
     }
 
+    private static final String RESTORE_JOURNAL_KEY = "continuity_restore_journal_v1";
+    private static final String[] RESTORE_KEYS = new String[]{
+            "notes", "jarvis_notes", "memory_timeline_v1",
+            "memory_graph_v1", "idea_versions_v1"
+    };
+
     private void confirmRestore() {
         if (pendingRestoreData == null) {
             toast("Restore data is no longer available. Verify the backup again.");
             return;
         }
+        boolean journalWritten = false;
         try {
             String notes = pendingRestoreData.getString("notes");
             String timeline = pendingRestoreData.getString("timeline");
             String graph = pendingRestoreData.getString("knowledgeGraph");
             String ideas = pendingRestoreData.getString("ideaVersions");
 
-            // SharedPreferences applies this memory-only replacement as one editor commit.
+            JSONObject journal = new JSONObject();
+            journal.put("version", 1);
+            journal.put("state", "PREPARED");
+            journal.put("before", captureCurrentMemory());
+            if (!preferences.edit().putString(RESTORE_JOURNAL_KEY, journal.toString()).commit()) {
+                throw new IllegalStateException("Could not create a restore checkpoint.");
+            }
+            journalWritten = true;
+
             boolean saved = preferences.edit()
                     .putString("notes", notes)
                     .putString("jarvis_notes", notes)
@@ -285,13 +302,96 @@ public final class ContinuityBackupActivity extends Activity {
                     .putString("idea_versions_v1", ideas)
                     .commit();
             if (!saved) throw new IllegalStateException("Local memory store rejected the restore.");
+
+            journal.put("state", "COMMITTED");
+            if (!preferences.edit().putString(RESTORE_JOURNAL_KEY, journal.toString()).commit()) {
+                throw new IllegalStateException("Could not finalize the restore journal.");
+            }
+            preferences.edit().remove(RESTORE_JOURNAL_KEY).commit();
             status.setText("Selected memory restored. Sign in separately on this device.");
             toast("Memory restore completed.");
         } catch (Exception e) {
-            status.setText("Restore failed. Existing memory was not intentionally cleared.");
+            boolean rolledBack = !journalWritten || rollbackFromJournal();
+            status.setText(rolledBack
+                    ? "Restore did not complete. Previous memory was preserved."
+                    : "Restore recovery is pending. Reopen Infinity Continuity to retry rollback.");
             toast("Restore failed: " + safeMessage(e));
         } finally {
             clearPendingRestore();
+        }
+    }
+
+    private JSONObject captureCurrentMemory() throws Exception {
+        JSONObject before = new JSONObject();
+        for (String key : RESTORE_KEYS) {
+            JSONObject entry = new JSONObject();
+            boolean present = preferences.contains(key);
+            entry.put("present", present);
+            if (present) entry.put("value", preferences.getString(key, ""));
+            before.put(key, entry);
+        }
+        return before;
+    }
+
+    private boolean rollbackFromJournal() {
+        try {
+            String raw = preferences.getString(RESTORE_JOURNAL_KEY, null);
+            if (raw == null) return true;
+            JSONObject journal = new JSONObject(raw);
+            if (journal.optInt("version", -1) != 1
+                    || !"PREPARED".equals(journal.optString("state"))) return false;
+            JSONObject before = journal.getJSONObject("before");
+            SharedPreferences.Editor editor = preferences.edit();
+            for (String key : RESTORE_KEYS) {
+                JSONObject entry = before.getJSONObject(key);
+                if (entry.optBoolean("present", false)) {
+                    editor.putString(key, entry.getString("value"));
+                } else {
+                    editor.remove(key);
+                }
+            }
+            if (!editor.commit()) return false;
+            return preferences.edit().remove(RESTORE_JOURNAL_KEY).commit();
+        } catch (Exception ignored) {
+            return false;
+        }
+    }
+
+    private String recoverPendingRestore() {
+        String raw = preferences.getString(RESTORE_JOURNAL_KEY, null);
+        if (raw == null) return null;
+        try {
+            JSONObject journal = new JSONObject(raw);
+            if (journal.optInt("version", -1) != 1) {
+                return "A restore journal needs attention. Current memory was left unchanged.";
+            }
+            String state = journal.optString("state");
+            if ("COMMITTED".equals(state)) {
+                preferences.edit().remove(RESTORE_JOURNAL_KEY).commit();
+                return "A completed restore was finalized after an earlier interruption.";
+            }
+            if (!"PREPARED".equals(state)) {
+                return "A restore journal has an unknown state. Current memory was left unchanged.";
+            }
+            JSONObject before = journal.getJSONObject("before");
+            SharedPreferences.Editor editor = preferences.edit();
+            for (String key : RESTORE_KEYS) {
+                JSONObject entry = before.getJSONObject(key);
+                if (entry.optBoolean("present", false)) {
+                    editor.putString(key, entry.getString("value"));
+                } else {
+                    editor.remove(key);
+                }
+            }
+            if (!editor.commit()) {
+                return "Restore rollback could not finish. Reopen this screen to retry.";
+            }
+            if (!preferences.edit().remove(RESTORE_JOURNAL_KEY).commit()) {
+                return "Previous memory was restored; journal cleanup will retry next time.";
+            }
+            return "An interrupted restore was rolled back. Previous memory is back.";
+        } catch (Exception ignored) {
+            return "A restore journal could not be verified. Current memory was left unchanged.";
         }
     }
 
