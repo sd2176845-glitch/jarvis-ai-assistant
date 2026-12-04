@@ -1514,3 +1514,11 @@ JARVIS only; the separate Even project remains untouched.
 - The existing device-bound Digital Legacy Archive remains separate and unchanged.
 - Next: test restore on a clean replacement install, add restore journal/checkpoint safeguards, then design authenticated cloud sync and lost-device session revocation under M01/M14/M16/M17.
 - JARVIS only; the separate Even project remains untouched.
+
+## 2026-12-04 — Infinity Continuity: interrupted-restore recovery journal
+
+- **M14 code added:** before replacing selected memory, JARVIS writes a local PREPARED journal containing the previous values and whether each allowlisted key existed. The restore is committed, then the journal is marked COMMITTED and cleared.
+- **Crash behavior:** if the app is reopened with a PREPARED journal, it restores the previous memory values and clears the journal. A COMMITTED journal is only cleaned up; it does not roll back a completed restore. Unknown or malformed journals do not trigger destructive writes.
+- **Scope:** journal covers only the five existing notes/timeline/knowledge-graph/idea-version preference keys. It does not include credentials, sessions, contacts, conversations, device settings or unrelated preferences.
+- **Validation:** source update committed as 124fa3a405b3c514c5d7f19492bf2d0d8b559c52. Exact-head CI has been triggered; do not mark this increment validated until Android unit tests and APK build pass. Device-level interruption testing remains pending.
+- **Next:** verify the APK on a clean replacement install, test normal restore and simulated interruption/rollback on-device, then consider authenticated cloud sync and lost-device revocation under M01/M16/M17. JARVIS only; Even untouched.
