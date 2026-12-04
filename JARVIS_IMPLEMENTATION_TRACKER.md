@@ -1541,6 +1541,6 @@ JARVIS only; the separate Even project remains untouched.
 - Added focused JVM tests for truncated/unsupported-version headers, KDF iteration counts below and above the accepted bounds, and invalid salt/IV length fields.
 - These tests exercise early rejection before expensive key derivation for invalid KDF parameters and malformed envelope metadata.
 - Existing round-trip, random salt/IV, wrong-passphrase, tamper, short-passphrase, magic and size tests remain unchanged.
-- **Validation:** exact-head CI pending; do not claim the tests or APK build passed until Actions completes.
+- **Automated validation:** exact-head GitHub Actions run #1508 (ID `47325183516`) passed on commit `96429f4a75aac134018b044d62a8df964b1f1018`; Android unit tests and debug APK build succeeded. This run validates the test-code commit; the tracker-only follow-up commit will receive its own CI run.
 - **Device verification:** not performed; remains deferred until the planned physical-testing phase.
 - JARVIS only; the separate Even project remains untouched.
