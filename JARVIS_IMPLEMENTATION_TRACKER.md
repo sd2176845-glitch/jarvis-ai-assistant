@@ -1470,3 +1470,55 @@ JARVIS only; the separate Even project remains untouched.
 
 - Live M16 device/collaboration sync, M17 private wireless or satellite-provider service, M18 physical robotics hardware control, and M19 real booking/payment transactions remain provider-, account-, hardware- or permission-dependent. The current code offers safe local/manual handoffs only; it does not claim those external integrations are complete.
 - JARVIS only. The separate Even project remains untouched.
+
+
+## 2026-12-02 — JARVIS INFINITY CONTINUITY SYSTEM approved for blueprint
+
+- **Decision:** record the owner's concept that JARVIS must remain recoverable and accessible when its primary phone is lost, destroyed or replaced, and should be reachable from another supported device without requiring the Android APK on every secondary device.
+- **Canonical owners:** M01 identity/authentication/revocation; M09 canonical memory and encrypted backup; M14 recovery readiness, restore journal and rollback; M16 authenticated cross-device/browser handoff; M17 hosted runtime and service resilience.
+- **Status:** PLANNED — documentation only. No Android app, backend, cloud hosting, browser client, replication, backup or failover code was changed or tested in this update.
+- **Boundaries:** requires separately hosted services and encrypted owner-approved backups; requires authentication and revocable sessions; browser access cannot bypass device/OS restrictions or provide unrestricted control; availability is not guaranteed if all independent services/backups are unavailable.
+- **Acceptance coverage:** clean-device recovery, lost-device revocation, backup integrity, interrupted restore/rollback, stale-backup warning, failover, offline/degraded operation, cross-device consistency and owner export/deletion.
+- **Anti-duplication:** uses existing M01/M09/M14/M16/M17 owners; no new M-number or duplicate identity/memory/device-control subsystem. JARVIS only; Even untouched.
+
+
+## 2026-12-02 — Offline-mode clarification for JARVIS INFINITY CONTINUITY SYSTEM
+
+- **Decision:** clarify that internet-independent operation is limited to capabilities explicitly provisioned to run locally on a supported device. The hosted canonical identity/memory, remote AI, cloud backup, cross-device sync and remote handoff cannot be reached while disconnected.
+- **Required behavior:** expose a clear local-only/offline/degraded state; queue only safe, explicitly approved pending updates if supported; reconcile conflicts and show sync status after reconnect. Do not imply cloud continuity without connectivity.
+- **Status:** PLANNED — documentation only. No app/backend/cloud/browser code or offline execution path was implemented or tested by this clarification.
+- **Anti-duplication:** clarification belongs to existing M01/M09/M14/M16/M17 ownership; no new module. JARVIS only; Even untouched.
+
+
+## 2026-12-04 — Infinity Continuity: portable encrypted memory backup (first code slice)
+
+**Branch:** `feature/infinity-continuity-portable-backup` (based on the inspected mainline; no merge performed).
+
+### Code-present
+- **M09 — Portable backup envelope:** added `ContinuityBackupCodec.java` using PBKDF2-HMAC-SHA256 (310,000 iterations) to derive an AES-256 key and AES-GCM authenticated encryption. Each export receives a fresh random salt and IV. The format has a magic header, version, bounded KDF parameters and authenticated header bytes.
+- **M09 — Owner-approved export:** added `ContinuityBackupActivity.java` and a Memory Expansion Studio entry. The owner explicitly creates a file through Android's document picker and supplies/confirm a passphrase; JARVIS does not store the passphrase.
+- **M09/M14 — Verify and preview before restore:** import authenticates/decrypts the file, validates app identity/schema and JSON fields, displays a preview, then requires a separate restore tap.
+- **Restore scope:** only owner-curated saved notes, personal timeline, knowledge graph and idea versions are included/replaced. Existing local notes are replaced only after confirmation.
+- **Excluded:** Appwrite credentials, active sessions, recent conversation text, contacts, messages, device-bound Keystore archives and phone settings. The owner must sign in separately on a replacement device.
+- **Platform:** portable cryptography flow is enabled on Android 8.0/API 26 or newer; older devices are told the feature is unsupported. Backup size is capped at 5 MB.
+- **Files:** `ContinuityBackupCodec.java`, `ContinuityBackupActivity.java`, `ContinuityBackupCodecTest.java`, `MemoryExpansionStudio.java`, and `AndroidManifest.xml`.
+
+### Automated checks
+- Added seven unit tests for round-trip encryption, random salt/IV uniqueness, wrong-passphrase rejection, ciphertext tamper rejection, short passphrase rejection, invalid file magic and oversize input.
+- **CI/build:** pending for this branch at tracker update time. Do not claim tests/build passed until the Actions run completes.
+- **Device/service verification:** pending. No browser client, hosted runtime, remote sync, lost-device revocation, failover or independent cloud backup is implemented by this slice.
+
+### Known limitations / next increments
+- This is a portable owner-controlled file backup, not automatic cross-device synchronization or a hosted continuity service.
+- Backup storage location and passphrase custody remain the owner's responsibility. If the passphrase is lost, the backup cannot be decrypted.
+- The existing device-bound Digital Legacy Archive remains separate and unchanged.
+- Next: test restore on a clean replacement install, add restore journal/checkpoint safeguards, then design authenticated cloud sync and lost-device session revocation under M01/M14/M16/M17.
+- JARVIS only; the separate Even project remains untouched.
+
+## 2026-12-04 — Infinity Continuity: interrupted-restore recovery journal
+
+- **M14 code added:** before replacing selected memory, JARVIS writes a local PREPARED journal containing the previous values and whether each allowlisted key existed. The restore is committed, then the journal is marked COMMITTED and cleared.
+- **Crash behavior:** if the app is reopened with a PREPARED journal, it restores the previous memory values and clears the journal. A COMMITTED journal is only cleaned up; it does not roll back a completed restore. Unknown or malformed journals do not trigger destructive writes.
+- **Scope:** journal covers only the five existing notes/timeline/knowledge-graph/idea-version preference keys. It does not include credentials, sessions, contacts, conversations, device settings or unrelated preferences.
+- **Validation:** source update committed as 124fa3a405b3c514c5d7f19492bf2d0d8b559c52. Exact-head CI has been triggered; do not mark this increment validated until Android unit tests and APK build pass. Device-level interruption testing remains pending.
+- **Next:** verify the APK on a clean replacement install, test normal restore and simulated interruption/rollback on-device, then consider authenticated cloud sync and lost-device revocation under M01/M16/M17. JARVIS only; Even untouched.
