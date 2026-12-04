@@ -135,4 +135,35 @@ public class ContinuityBackupCodecTest {
             assertTrue(expected.getMessage().contains("IV"));
         }
     }
+
+
+    @Test public void rejectsEveryTruncatedEnvelopeAndMissingAuthenticationTag() throws Exception {
+        byte[] valid = ContinuityBackupCodec.encrypt(
+                "payload".getBytes(StandardCharsets.UTF_8), PASSWORD);
+        int headerLength = 39;
+        for (int length = 0; length < headerLength + 16; length++) {
+            byte[] truncated = Arrays.copyOf(valid, length);
+            try {
+                ContinuityBackupCodec.decrypt(truncated, PASSWORD);
+                fail("Truncated envelope of length " + length + " must be rejected.");
+            } catch (IllegalArgumentException expected) {
+                // Rejected before any restore can be attempted.
+            }
+        }
+    }
+
+    @Test public void authenticatedHeaderBytesCannotBeModified() throws Exception {
+        byte[] valid = ContinuityBackupCodec.encrypt(
+                "payload".getBytes(StandardCharsets.UTF_8), PASSWORD);
+        for (int offset : new int[]{10, 27}) {
+            byte[] modified = Arrays.copyOf(valid, valid.length);
+            modified[offset] ^= 0x01;
+            try {
+                ContinuityBackupCodec.decrypt(modified, PASSWORD);
+                fail("Authenticated header modification must fail.");
+            } catch (javax.crypto.AEADBadTagException expected) {
+                // Header is authenticated as AES-GCM additional data.
+            }
+        }
+    }
 }
