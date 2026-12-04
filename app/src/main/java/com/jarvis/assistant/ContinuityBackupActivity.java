@@ -421,19 +421,42 @@ public final class ContinuityBackupActivity extends Activity {
             throw new IllegalArgumentException("Backup identity or version is not supported.");
         }
         JSONObject data = snapshot.optJSONObject("data");
-        if (data == null || !data.has("notes") || !data.has("timeline")
-                || !data.has("knowledgeGraph") || !data.has("ideaVersions")) {
-            throw new IllegalArgumentException("Backup is missing required memory fields.");
+        Map<String, Object> fields = new LinkedHashMap<>();
+        boolean timelineValid = false;
+        boolean graphValid = false;
+        boolean ideasValid = false;
+        if (data != null) {
+            java.util.Iterator<String> keys = data.keys();
+            while (keys.hasNext()) {
+                String key = keys.next();
+                fields.put(key, data.opt(key));
+            }
+            try {
+                Object timeline = data.opt("timeline");
+                if (timeline instanceof String) {
+                    new JSONArray((String) timeline);
+                    timelineValid = true;
+                }
+            } catch (Exception ignored) { }
+            try {
+                Object graph = data.opt("knowledgeGraph");
+                if (graph instanceof String) {
+                    new JSONArray((String) graph);
+                    graphValid = true;
+                }
+            } catch (Exception ignored) { }
+            try {
+                Object ideas = data.opt("ideaVersions");
+                if (ideas instanceof String) {
+                    new JSONArray((String) ideas);
+                    ideasValid = true;
+                }
+            } catch (Exception ignored) { }
         }
-        if (!(data.opt("notes") instanceof String)
-                || !(data.opt("timeline") instanceof String)
-                || !(data.opt("knowledgeGraph") instanceof String)
-                || !(data.opt("ideaVersions") instanceof String)) {
-            throw new IllegalArgumentException("Backup memory fields have an invalid type.");
-        }
-        new JSONArray(data.getString("timeline"));
-        new JSONArray(data.getString("knowledgeGraph"));
-        new JSONArray(data.getString("ideaVersions"));
+        ContinuityBackupSnapshotRules.validate(
+                snapshot.opt("format"), snapshot.opt("schemaVersion"),
+                snapshot.opt("createdAt"), snapshot.opt("sourceAppId"),
+                getPackageName(), fields, timelineValid, graphValid, ideasValid);
     }
 
     private byte[] readBounded(Uri uri) throws Exception {
