@@ -1544,3 +1544,20 @@ JARVIS only; the separate Even project remains untouched.
 - **Automated validation:** exact-head GitHub Actions run #1508 (ID `47325183516`) passed on commit `96429f4a75aac134018b044d62a8df964b1f1018`; Android unit tests and debug APK build succeeded. This run validates the test-code commit; the tracker-only follow-up commit will receive its own CI run.
 - **Device verification:** not performed; remains deferred until the planned physical-testing phase.
 - JARVIS only; the separate Even project remains untouched.
+
+
+## 2026-12-04 — Infinity Continuity: post-merge validation gate and strict restore tests
+
+### Previous gates merged
+- PR #82 — dedicated ContinuityRestoreJournalRulesTest coverage — merged to main as a6262d5968fd6000bdcb1865d55d9a59612ce47e.
+- PR #83 — malformed backup-envelope header tests — merged to main as a44cc07b3eabff42c6ded144c44f5aa165f48d15.
+- Both merge commits are on main. PR #83 exact-head CI and post-tracker CI completed successfully, including Android unit tests and debug APK build.
+
+### Current gate — feature branch feature/continuity-restore-validation-tests
+- M09 — Strict snapshot contract: added pure-Java ContinuityBackupSnapshotRules and wired it into ContinuityBackupActivity.validateSnapshot. It requires the exact supported format/schema, positive integral creation timestamp, matching source app ID, exactly four approved memory fields, string field types and valid JSON-array payloads for timeline, graph and idea versions. Unexpected fields are rejected before restore.
+- M14 — Journal robustness tests: added coverage for null/malformed snapshot entries and verified that a validated rollback plan is defensively copied and immutable.
+- M09 — Envelope failure tests: added exhaustive truncation checks through the header/authentication-tag boundary and checks that tampering with authenticated salt/IV header bytes fails AES-GCM authentication.
+- Validation: pending exact-head CI. Do not claim tests/build pass until the latest branch head has a successful Actions run.
+- Physical-device testing: remains deferred. No clean-install restore, Android process interruption or Poco device test has been performed in this batch.
+- Scope: no credentials, sessions, contacts, messages, conversation history or phone settings are imported. No cloud sync, browser client, lost-device revocation or hosted failover is implemented.
+- JARVIS only; the separate Even project remains untouched.

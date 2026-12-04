@@ -89,7 +89,7 @@ public final class ContinuityBackupCodec {
         byte[] salt = new byte[saltLength];
         input.get(salt);
         int ivLength = input.get() & 0xff;
-        if (ivLength != IV_BYTES || input.remaining() <= ivLength + 16) {
+        if (ivLength != IV_BYTES || input.remaining() < ivLength + 16) {
             throw new IllegalArgumentException("Backup IV header is invalid.");
         }
         byte[] iv = new byte[ivLength];

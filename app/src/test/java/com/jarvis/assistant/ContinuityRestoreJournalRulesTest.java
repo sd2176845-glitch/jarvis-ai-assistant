@@ -81,4 +81,22 @@ public class ContinuityRestoreJournalRulesTest {
         keys[0] = "contacts";
         assertTrue(ContinuityRestoreJournalRules.isAllowedKey("notes"));
     }
+
+
+    @Test public void malformedNullEntryAndUnmodifiablePlanFailClosedOrStayImmutable() {
+        Map<String, ContinuityRestoreJournalRules.Entry> malformed = completeSnapshot();
+        malformed.put("memory_graph_v1", null);
+        assertEquals(ContinuityRestoreJournalRules.Action.BLOCK,
+                ContinuityRestoreJournalRules.evaluate(1, "PREPARED", malformed).action);
+
+        Map<String, ContinuityRestoreJournalRules.Entry> source = completeSnapshot();
+        ContinuityRestoreJournalRules.Plan plan =
+                ContinuityRestoreJournalRules.evaluate(1, "PREPARED", source);
+        source.put("notes", new ContinuityRestoreJournalRules.Entry(true, "changed later"));
+        assertEquals("old notes", plan.before.get("notes").value);
+        try {
+            plan.before.put("contacts", new ContinuityRestoreJournalRules.Entry(false, null));
+            fail("A validated recovery plan must be immutable.");
+        } catch (UnsupportedOperationException expected) { }
+    }
 }
