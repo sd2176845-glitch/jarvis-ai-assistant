@@ -1588,3 +1588,17 @@ JARVIS only; the separate Even project remains untouched.
 - **Validation:** pending exact-head CI. No Android process-death, SharedPreferences durability or Poco device verification is claimed.
 - **Physical-device testing:** remains deferred by owner decision.
 - **Scope:** only the existing five-key allowlisted memory journal is affected. No credentials, sessions, contacts, messages or phone settings are imported. JARVIS only; Even untouched.
+
+
+## 2026-12-04 — M14: temporary continuity buffer hygiene
+
+**Branch:** `feature/m14-backup-buffer-hygiene` (based on current main after PR #86).
+
+- Centralized best-effort clearing for temporary passphrase character arrays and backup byte arrays in `ContinuitySensitiveBuffer`.
+- Fixed backup export so plaintext and encrypted byte buffers are cleared in a `finally` block, including encryption, destination-open and write failures. The previous code only cleared those arrays after a successful write.
+- Reused the same helper for restore input buffers and passphrase arrays; Activity destruction still clears any retained passphrase and preview references.
+- Added JVM tests for character-buffer wiping, byte-buffer wiping and null-safe calls.
+- **Security boundary:** Java immutable `String` instances and internal cryptographic/provider copies cannot be reliably zeroed by this helper. This is best-effort in-process buffer hygiene, not secure memory erasure or proof against memory dumps.
+- **Automated validation:** pending exact-head GitHub Actions run; no test/build success is claimed yet.
+- **Physical-device verification:** deferred by owner decision; no Poco testing performed.
+- JARVIS only; the separate Even project remains untouched.
