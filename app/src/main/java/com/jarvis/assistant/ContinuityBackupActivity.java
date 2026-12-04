@@ -6,6 +6,7 @@ import android.content.Intent;
 import android.content.SharedPreferences;
 import android.net.Uri;
 import android.os.Bundle;
+import android.os.Build;
 import android.text.InputType;
 import android.view.ViewGroup;
 import android.widget.Button;
@@ -170,6 +171,11 @@ public final class ContinuityBackupActivity extends Activity {
     }
 
     private void writeBackup(Uri destination) {
+        if (Build.VERSION.SDK_INT < 26) {
+            clearCreatePassword();
+            toast("Portable continuity backup requires Android 8.0 or newer.");
+            return;
+        }
         if (pendingCreatePassword == null) {
             status.setText("Backup cancelled: passphrase is unavailable.");
             return;
@@ -212,6 +218,11 @@ public final class ContinuityBackupActivity extends Activity {
     }
 
     private void readAndPreviewBackup(Uri source) {
+        if (Build.VERSION.SDK_INT < 26) {
+            clearRestorePassword();
+            toast("Portable continuity backup requires Android 8.0 or newer.");
+            return;
+        }
         if (pendingRestorePassword == null) {
             status.setText("Restore cancelled: passphrase is unavailable.");
             return;
