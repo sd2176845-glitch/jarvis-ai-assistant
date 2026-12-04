@@ -336,7 +336,9 @@ public final class ContinuityBackupActivity extends Activity {
         Map<String, ContinuityRestoreJournalRules.Entry> before = null;
         if (rawBefore != null) {
             before = new LinkedHashMap<>();
-            for (String key : rawBefore.keySet()) {
+            java.util.Iterator<String> keys = rawBefore.keys();
+            while (keys.hasNext()) {
+                String key = keys.next();
                 JSONObject entry = rawBefore.optJSONObject(key);
                 if (entry == null) {
                     before.put(key, null);
