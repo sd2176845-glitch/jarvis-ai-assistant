@@ -416,8 +416,18 @@ public final class ContinuityBackupActivity extends Activity {
             if (raw == null) return true;
             ContinuityRestoreJournalRules.Plan plan =
                     parseRestorePlan(new JSONObject(raw));
-            if (!applyRollback(plan)) return false;
-            return preferences.edit().remove(RESTORE_JOURNAL_KEY).commit();
+            ContinuityRestoreRecovery.Result result =
+                    ContinuityRestoreRecovery.recover(plan, new ContinuityRestoreRecovery.Persistence() {
+                @Override public boolean applyRollback(ContinuityRestoreJournalRules.Plan recoveryPlan) {
+                    return ContinuityBackupActivity.this.applyRollback(recoveryPlan);
+                }
+                @Override public boolean clearJournal() {
+                    return preferences.edit().remove(RESTORE_JOURNAL_KEY).commit();
+                }
+            });
+            return result == ContinuityRestoreRecovery.Result.ROLLED_BACK
+                    || result == ContinuityRestoreRecovery.Result.COMMITTED_CLEANED
+                    || result == ContinuityRestoreRecovery.Result.NO_JOURNAL;
         } catch (Exception ignored) {
             return false;
         }
@@ -429,21 +439,30 @@ public final class ContinuityBackupActivity extends Activity {
         try {
             ContinuityRestoreJournalRules.Plan plan =
                     parseRestorePlan(new JSONObject(raw));
-            if (plan.action == ContinuityRestoreJournalRules.Action.CLEANUP) {
-                return preferences.edit().remove(RESTORE_JOURNAL_KEY).commit()
-                        ? "A completed restore was finalized after an earlier interruption."
-                        : "A completed restore is safe; journal cleanup will retry next time.";
+            ContinuityRestoreRecovery.Result result =
+                    ContinuityRestoreRecovery.recover(plan, new ContinuityRestoreRecovery.Persistence() {
+                @Override public boolean applyRollback(ContinuityRestoreJournalRules.Plan recoveryPlan) {
+                    return ContinuityBackupActivity.this.applyRollback(recoveryPlan);
+                }
+                @Override public boolean clearJournal() {
+                    return preferences.edit().remove(RESTORE_JOURNAL_KEY).commit();
+                }
+            });
+            switch (result) {
+                case COMMITTED_CLEANED:
+                    return "A completed restore was finalized after an earlier interruption.";
+                case COMMITTED_CLEANUP_PENDING:
+                    return "A completed restore is safe; journal cleanup will retry next time.";
+                case ROLLED_BACK:
+                    return "An interrupted restore was rolled back. Previous memory is back.";
+                case ROLLBACK_CLEANUP_PENDING:
+                    return "Previous memory was restored; journal cleanup will retry next time.";
+                case ROLLBACK_FAILED:
+                    return "Restore rollback could not finish. Reopen this screen to retry.";
+                case BLOCKED:
+                default:
+                    return "A restore journal could not be verified. Current memory was left unchanged.";
             }
-            if (plan.action == ContinuityRestoreJournalRules.Action.BLOCK) {
-                return "A restore journal could not be verified. Current memory was left unchanged.";
-            }
-            if (!applyRollback(plan)) {
-                return "Restore rollback could not finish. Reopen this screen to retry.";
-            }
-            if (!preferences.edit().remove(RESTORE_JOURNAL_KEY).commit()) {
-                return "Previous memory was restored; journal cleanup will retry next time.";
-            }
-            return "An interrupted restore was rolled back. Previous memory is back.";
         } catch (Exception ignored) {
             return "A restore journal could not be verified. Current memory was left unchanged.";
         }

@@ -1574,3 +1574,17 @@ JARVIS only; the separate Even project remains untouched.
 - **CI/build:** pending exact-head Actions run. Do not claim validation until the latest PR head passes Android unit tests and debug APK build.
 - **Physical-device testing:** remains deferred by owner decision.
 - **Scope:** only the existing allowlisted notes/timeline/knowledge-graph/idea-version restore is affected. No cloud sync, browser client, lost-device revocation or hosted failover is added. JARVIS only; Even untouched.
+
+
+## 2026-12-04 — Infinity Continuity: repeated recovery and journal cleanup gate
+
+**Branch:** `feature/continuity-recovery-idempotency` (based on current main after PR #85).
+
+- **M14 — Recovery coordinator:** added pure-Java `ContinuityRestoreRecovery` and routed the Android restore journal recovery path through it.
+- **Idempotent PREPARED recovery:** each retry reapplies the same validated allowlisted before-image. If memory rollback succeeds but journal removal fails, the journal remains and a later attempt safely reapplies the same snapshot before retrying cleanup.
+- **COMMITTED recovery:** cleanup-only; it never invokes rollback or changes memory, including when cleanup must be retried.
+- **Fail-closed behavior:** malformed plans and failed rollback leave the journal in place; persistence exceptions are converted to explicit retryable outcomes.
+- **Automated tests:** added repeated PREPARED recovery, failed rollback, repeated COMMITTED cleanup, malformed-plan and null-input tests.
+- **Validation:** pending exact-head CI. No Android process-death, SharedPreferences durability or Poco device verification is claimed.
+- **Physical-device testing:** remains deferred by owner decision.
+- **Scope:** only the existing five-key allowlisted memory journal is affected. No credentials, sessions, contacts, messages or phone settings are imported. JARVIS only; Even untouched.
