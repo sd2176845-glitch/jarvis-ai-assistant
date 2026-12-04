@@ -73,4 +73,66 @@ public class ContinuityBackupCodecTest {
             assertTrue(expected.getMessage().contains("5 MB"));
         }
     }
+
+    @Test public void rejectsTruncatedAndUnsupportedVersionHeaders() throws Exception {
+        byte[] valid = ContinuityBackupCodec.encrypt("payload".getBytes(StandardCharsets.UTF_8), PASSWORD);
+        byte[] truncated = Arrays.copyOf(valid, 10);
+        try {
+            ContinuityBackupCodec.decrypt(truncated, PASSWORD);
+            fail("Truncated header must be rejected.");
+        } catch (IllegalArgumentException expected) { }
+
+        byte[] unsupported = Arrays.copyOf(valid, valid.length);
+        unsupported[4] = 2;
+        try {
+            ContinuityBackupCodec.decrypt(unsupported, PASSWORD);
+            fail("Unsupported envelope version must be rejected.");
+        } catch (IllegalArgumentException expected) {
+            assertTrue(expected.getMessage().contains("version"));
+        }
+    }
+
+    @Test public void rejectsKdfIterationsOutsideSafeBoundsBeforeDerivation() throws Exception {
+        byte[] valid = ContinuityBackupCodec.encrypt("payload".getBytes(StandardCharsets.UTF_8), PASSWORD);
+        byte[] tooFew = Arrays.copyOf(valid, valid.length);
+        tooFew[5] = 0;
+        tooFew[6] = 0;
+        tooFew[7] = 0;
+        tooFew[8] = 1;
+        byte[] tooMany = Arrays.copyOf(valid, valid.length);
+        tooMany[5] = 0x7f;
+        tooMany[6] = (byte) 0xff;
+        tooMany[7] = (byte) 0xff;
+        tooMany[8] = (byte) 0xff;
+
+        for (byte[] malformed : new byte[][]{tooFew, tooMany}) {
+            try {
+                ContinuityBackupCodec.decrypt(malformed, PASSWORD);
+                fail("Out-of-range KDF work factor must be rejected.");
+            } catch (IllegalArgumentException expected) {
+                assertTrue(expected.getMessage().contains("security parameters"));
+            }
+        }
+    }
+
+    @Test public void rejectsInvalidSaltAndIvLengthFields() throws Exception {
+        byte[] valid = ContinuityBackupCodec.encrypt("payload".getBytes(StandardCharsets.UTF_8), PASSWORD);
+        byte[] badSaltLength = Arrays.copyOf(valid, valid.length);
+        badSaltLength[9] = 15;
+        try {
+            ContinuityBackupCodec.decrypt(badSaltLength, PASSWORD);
+            fail("Invalid salt length must be rejected.");
+        } catch (IllegalArgumentException expected) {
+            assertTrue(expected.getMessage().contains("salt"));
+        }
+
+        byte[] badIvLength = Arrays.copyOf(valid, valid.length);
+        badIvLength[26] = 11;
+        try {
+            ContinuityBackupCodec.decrypt(badIvLength, PASSWORD);
+            fail("Invalid IV length must be rejected.");
+        } catch (IllegalArgumentException expected) {
+            assertTrue(expected.getMessage().contains("IV"));
+        }
+    }
 }
