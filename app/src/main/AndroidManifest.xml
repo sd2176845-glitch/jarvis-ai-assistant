@@ -72,6 +72,7 @@
             android:foregroundServiceType="microphone" />
         <activity android:name=".OwnerAuthActivity" android:exported="false" />
         <activity android:name=".SecureEvidenceVaultActivity" android:exported="false" />
+        <activity android:name=".ContinuityBackupActivity" android:exported="false" />
         <activity android:name=".MediaVaultActivity" android:exported="false" />
         <activity android:name=".AppIntelligenceActivity" android:exported="false" />
         <activity
