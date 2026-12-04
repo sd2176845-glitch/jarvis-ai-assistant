@@ -342,9 +342,18 @@ public final class ContinuityBackupActivity extends Activity {
                     before.put(key, null);
                     continue;
                 }
-                boolean present = entry.optBoolean("present", false);
-                String value = present && entry.has("value") && !entry.isNull("value")
-                        ? entry.getString("value") : null;
+                Object presentField = entry.opt("present");
+                if (!(presentField instanceof Boolean)) {
+                    before.put(key, null);
+                    continue;
+                }
+                boolean present = ((Boolean) presentField).booleanValue();
+                Object valueField = entry.opt("value");
+                if (present && !(valueField instanceof String)) {
+                    before.put(key, null);
+                    continue;
+                }
+                String value = present ? (String) valueField : null;
                 before.put(key, new ContinuityRestoreJournalRules.Entry(present, value));
             }
         }
