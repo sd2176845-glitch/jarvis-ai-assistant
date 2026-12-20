@@ -6,7 +6,16 @@
 - Preserve Android permission boundaries, user-visible controls, and confirmation for sensitive external actions.
 - Blueprint inclusion, code presence, automated validation, and physical-device verification are separate statuses.
 
-## Current mainline state (2026-11-27)
+## Current mainline state (2026-12-20)
+
+- Main HEAD inspected: `3a14f0fc94f6283aa4e4eb72790bbd0897a6563e`.
+- Mainline Actions run ID `47329834182` completed successfully.
+- PR #88 (M14 bounded continuity backup import) is open against current main; exact-head Actions run ID `47329979761` passed backend checks, Android unit tests, debug APK build and artifact upload. The tracker entry below is updated on this feature branch only; PR #88 remains unmerged.
+- PR #78's prior head passed Actions run ID `46052559750`, but its base SHA `f900a35f2921abeba219d09dda5ca0f6fe4488f6` is behind current main. Its focused negation-aware fix is being reapplied on a fresh branch from the inspected main HEAD; this new branch still requires exact-head CI.
+- PRs #79 and #80 remain blueprint-only drafts; no Infinity Evolution or hosted Continuity implementation is claimed.
+- No PR has been merged by this work. The separate Even project remains untouched.
+
+## Historical mainline state (2026-11-27)
 
 - Main HEAD: `f346fe2b7d66f9281d03515c0f58c5c1eed8d1df`.
 - PR #76 merged: M01, M02, M06, M13, M14 and M16–M19 actual-code reconciliation.
@@ -1602,3 +1611,13 @@ JARVIS only; the separate Even project remains untouched.
 - **Automated validation:** pending exact-head GitHub Actions run; no test/build success is claimed yet.
 - **Physical-device verification:** deferred by owner decision; no Poco testing performed.
 - JARVIS only; the separate Even project remains untouched.
+
+
+## 2026-12-20 — M02 negation-aware text cue fix (current-mainline reimplementation)
+
+- **Branch:** `fix/m02-negation-aware-human-cues-mainline`, created from inspected current `main` HEAD `3a14f0fc94f6283aa4e4eb72790bbd0897a6563e`.
+- Corrects the existing text-only cue matcher to check negation both immediately before and immediately after a matched phrase, including Hinglish `nahi/nahin` and English `not/never/no`.
+- Adds regression tests for post-cue negation, English negation, Hinglish spelling variants, and a later independent positive clause.
+- **Validation:** source and tests committed to the feature branch; exact-head GitHub Actions is pending. No passing result is claimed until the run completes.
+- **Safety boundary:** text/transcript only; no raw audio/camera inference, persistent emotion labels, new permissions or diagnostic claims. The interpretation remains tentative and correctable.
+- **Merge status:** not merged. JARVIS only; the separate Even project remains untouched.
