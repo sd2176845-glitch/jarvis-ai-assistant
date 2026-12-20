@@ -1602,3 +1602,14 @@ JARVIS only; the separate Even project remains untouched.
 - **Automated validation:** pending exact-head GitHub Actions run; no test/build success is claimed yet.
 - **Physical-device verification:** deferred by owner decision; no Poco testing performed.
 - JARVIS only; the separate Even project remains untouched.
+
+
+## 2026-12-20 — M09 portable backup codec cleanup hardening
+
+**Branch:** `fix/m09-portable-backup-key-cleanup`, created from inspected current `main`.
+
+- Moved PBKDF2 key derivation inside the codec's `try/finally` cleanup scopes for both encryption and decryption. If derivation or a later cryptographic operation fails, temporary salt, IV, parsed header, ciphertext and derived-key arrays are still cleared on a best-effort basis.
+- Added regression tests proving encrypt/decrypt do not mutate caller-owned plaintext or passphrase arrays and that an overlong passphrase is rejected without mutation.
+- Scope remains the existing owner-controlled encrypted portable file. No cloud sync, credentials, sessions, contacts, messages or device settings are added to the backup.
+- **Validation:** exact-head GitHub Actions pending. No passing result or device verification is claimed until CI and Poco testing complete.
+- **Merge:** not merged. JARVIS only; separate Even project untouched.
