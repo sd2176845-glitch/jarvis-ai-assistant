@@ -1602,3 +1602,17 @@ JARVIS only; the separate Even project remains untouched.
 - **Automated validation:** pending exact-head GitHub Actions run; no test/build success is claimed yet.
 - **Physical-device verification:** deferred by owner decision; no Poco testing performed.
 - JARVIS only; the separate Even project remains untouched.
+
+
+## 2026-12-20 — M01 owner-auth validation and error-display hardening
+
+**Branch:** `fix/m01-auth-validation-and-error-hygiene` (based on current `main`; unmerged).
+
+- **M01 — Phone input validation:** added pure-Java `OwnerAuthRules` to normalize surrounding whitespace and validate international E.164 syntax before requesting an Appwrite phone token. This is syntax validation only; country/provider delivery rules and SMS availability remain external dependencies.
+- **M01 — OTP input validation:** centralized the current six-digit OTP format check before Appwrite session creation. Invalid input is rejected locally; no SMS-reading permission or automatic OTP capture is introduced.
+- **M01 — Authentication error hygiene:** stopped displaying raw Appwrite exception messages in the sign-in screen. The UI now shows a generic actionable message so provider payloads, echoed request data or implementation details are not surfaced.
+- **Tests:** added `OwnerAuthRulesTest` for whitespace normalization, valid/invalid E.164 values, valid/invalid six-digit OTP values, and generic error text.
+- **Existing flow preserved:** Google OAuth, Appwrite phone-token/session calls, account profile lookup, SDK-managed session restore and sign-out remain in the existing `OwnerAuthActivity`; this batch does not add Firebase or a second identity provider.
+- **Validation boundary:** exact-head CI pending. Appwrite Console provider/platform configuration, live Google callback, OTP delivery, expiry/revocation and Poco M4 Pro 4G physical-device verification remain unverified. CI cannot prove those external/provider/device conditions.
+- **Privacy/security:** no API key, OTP, session cookie or token is added to source; provider exception details are not rendered. Guest mode remains fail-closed when no authenticated account can be confirmed, while each private-data entry point still requires its own access-control review.
+- **JARVIS only; the separate Even project remains untouched.**
