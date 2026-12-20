@@ -169,8 +169,8 @@ public class OwnerAuthActivity extends ComponentActivity {
     }
 
     private void requestPhoneOtp() {
-        String phone = phoneInput.getText().toString().trim();
-        if (!phone.matches("^\\+[1-9][0-9]{7,14}$")) {
+        String phone = OwnerAuthRules.normalizePhone(phoneInput.getText().toString());
+        if (!OwnerAuthRules.isValidE164Phone(phone)) {
             phoneInput.setError("Use international format, e.g. +91XXXXXXXXXX");
             return;
         }
@@ -201,7 +201,7 @@ public class OwnerAuthActivity extends ComponentActivity {
             setStatus("REQUEST A NEW OTP FIRST.");
             return;
         }
-        if (!otp.matches("^[0-9]{6}$")) {
+        if (!OwnerAuthRules.isValidOtp(otp)) {
             otpInput.setError("Enter the 6-digit code");
             return;
         }
@@ -281,9 +281,7 @@ public class OwnerAuthActivity extends ComponentActivity {
     }
 
     private String safeError(Throwable error) {
-        String message = error.getMessage();
-        if (message == null || message.trim().isEmpty()) return "Please check Appwrite settings and try again.";
-        return message.length() > 140 ? message.substring(0, 140) : message;
+        return OwnerAuthRules.safeAuthenticationError();
     }
 
     @Override

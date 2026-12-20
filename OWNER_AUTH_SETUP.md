@@ -34,12 +34,13 @@ This document is the implementation specification for M01 Owner Authentication &
 ## Implementation sequence
 - [x] Add the official Appwrite Android SDK dependency and OAuth callback activity.
 - [x] Add the Appwrite client configuration for the JARVIS project.
-- [ ] Implement Google OAuth sign-in and callback account refresh.
-- [ ] Implement phone token request and OTP verification.
-- [ ] Implement owner profile display/state.
-- [ ] Implement session restore and sign-out.
-- [ ] Integrate guest mode with authentication state.
-- [ ] Add automated tests, run Android build/unit tests, and verify on Poco M4 Pro.
+- [x] Implement Google OAuth sign-in and callback account refresh in `OwnerAuthActivity` (provider-console configuration and live callback remain unverified).
+- [x] Implement phone token request and OTP verification in `OwnerAuthActivity`; E.164/OTP input rules are centralized in `OwnerAuthRules`.
+- [x] Implement owner profile display/state from the authenticated Appwrite account record.
+- [x] Implement session restore and current-session sign-out through the Appwrite SDK.
+- [x] Integrate guest mode with the account lookup result; owner-only authorization must still be enforced at each private-data entry point.
+- [x] Add JVM tests for E.164 validation, OTP format validation and generic authentication error display.
+- [ ] Run exact-head Android CI and verify Google/phone provider configuration plus flows on Poco M4 Pro.
 
 ## Acceptance checks
 - Google sign-in succeeds only after the provider is configured and returns to JARVIS.
