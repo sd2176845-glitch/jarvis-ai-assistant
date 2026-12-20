@@ -1611,7 +1611,7 @@ JARVIS only; the separate Even project remains untouched.
 - Replaced the Activity-local `ByteArrayOutputStream` read path with pure-Java `ContinuityBackupInput`.
 - The reader enforces the existing maximum input size, wipes the scratch read buffer and accumulated encrypted-file bytes on success and failure, and wipes superseded arrays when growing its bounded accumulator.
 - Added JVM tests for exact reads, exact-limit acceptance, oversize rejection, null/invalid inputs and simulated read exceptions.
-- **Automated validation:** pending exact-head GitHub Actions completion. Do not mark this gate complete until the final PR head passes.
+- **Automated validation:** exact PR-head GitHub Actions run ID `47329979761` completed successfully: backend syntax/tests, Android unit tests, debug APK build and artifact upload all passed. This validates the recorded PR head `50effe236d30f96eb0a41a9203e67e7d9f0db935`; any later commit requires its own exact-head validation.
 - **Security boundary:** best-effort in-process buffer clearing only; this cannot erase VM/OS/provider copies or guarantee secure memory erasure.
 - **Physical-device verification:** deferred by owner decision; no Poco testing performed.
 - JARVIS only; the separate Even project remains untouched.
