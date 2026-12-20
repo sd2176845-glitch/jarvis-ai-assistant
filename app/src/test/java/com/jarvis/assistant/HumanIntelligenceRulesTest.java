@@ -42,9 +42,11 @@ public class HumanIntelligenceRulesTest {
                 HumanIntelligenceRules.classifyExplicitTextCue(
                         "Main bahut khush hoon, lekin tension nahi hai").signal);
         assertEquals(HumanIntelligenceRules.Signal.NONE,
-                HumanIntelligenceRules.classifyExplicitTextCue("I am not happy").signal);
+                HumanIntelligenceRules.classifyExplicitTextCue("I am happy, not really").signal);
         assertEquals(HumanIntelligenceRules.Signal.NONE,
-                HumanIntelligenceRules.classifyExplicitTextCue("Main udaas nahin hoon").signal);
+                HumanIntelligenceRules.classifyExplicitTextCue("Main bahut khush nahin hoon").signal);
+        assertEquals(HumanIntelligenceRules.Signal.NONE,
+                HumanIntelligenceRules.classifyExplicitTextCue("Main nahi udaas hoon").signal);
     }
 
     @Test public void negatedCueDoesNotProduceSupportiveReply() {
