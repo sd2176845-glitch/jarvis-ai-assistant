@@ -45,21 +45,27 @@ public final class ContinuityBackupCodec {
         random.nextBytes(iv);
 
         byte[] header = buildHeader(ITERATIONS, salt, iv);
-        byte[] keyBytes = deriveKey(passphrase, salt, ITERATIONS);
+        byte[] keyBytes = null;
+        byte[] ciphertext = null;
         try {
+            // Keep derivation inside the protected scope so even KDF failures clear
+            // the temporary salt/IV arrays allocated above.
+            keyBytes = deriveKey(passphrase, salt, ITERATIONS);
             Cipher cipher = Cipher.getInstance("AES/GCM/NoPadding");
             cipher.init(Cipher.ENCRYPT_MODE, new SecretKeySpec(keyBytes, "AES"),
                     new GCMParameterSpec(TAG_BITS, iv));
             cipher.updateAAD(header);
-            byte[] ciphertext = cipher.doFinal(plaintext);
+            ciphertext = cipher.doFinal(plaintext);
             ByteArrayOutputStream output = new ByteArrayOutputStream(header.length + ciphertext.length);
             output.write(header);
             output.write(ciphertext);
             return output.toByteArray();
         } finally {
-            Arrays.fill(keyBytes, (byte) 0);
+            if (keyBytes != null) Arrays.fill(keyBytes, (byte) 0);
+            if (ciphertext != null) Arrays.fill(ciphertext, (byte) 0);
             Arrays.fill(salt, (byte) 0);
             Arrays.fill(iv, (byte) 0);
+            Arrays.fill(header, (byte) 0);
         }
     }
 
@@ -97,8 +103,11 @@ public final class ContinuityBackupCodec {
         int headerLength = input.position();
         byte[] header = Arrays.copyOfRange(envelope, 0, headerLength);
         byte[] ciphertext = Arrays.copyOfRange(envelope, headerLength, envelope.length);
-        byte[] keyBytes = deriveKey(passphrase, salt, iterations);
+        byte[] keyBytes = null;
         try {
+            // Include KDF derivation in the cleanup scope: malformed provider/KDF
+            // failures must not skip wiping temporary parsed header material.
+            keyBytes = deriveKey(passphrase, salt, iterations);
             Cipher cipher = Cipher.getInstance("AES/GCM/NoPadding");
             cipher.init(Cipher.DECRYPT_MODE, new SecretKeySpec(keyBytes, "AES"),
                     new GCMParameterSpec(TAG_BITS, iv));
@@ -110,9 +119,10 @@ public final class ContinuityBackupCodec {
             }
             return plaintext;
         } finally {
-            Arrays.fill(keyBytes, (byte) 0);
+            if (keyBytes != null) Arrays.fill(keyBytes, (byte) 0);
             Arrays.fill(salt, (byte) 0);
             Arrays.fill(iv, (byte) 0);
+            Arrays.fill(header, (byte) 0);
             Arrays.fill(ciphertext, (byte) 0);
         }
     }
