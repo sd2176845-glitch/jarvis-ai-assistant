@@ -9,6 +9,33 @@ import java.util.Arrays;
 public class ContinuityBackupCodecTest {
     private static final char[] PASSWORD = "Roy-Continuity-Backup-2026".toCharArray();
 
+    @Test public void encryptionAndDecryptionDoNotMutateCallerOwnedInputs() throws Exception {
+        byte[] plain = "owner-approved memory".getBytes(StandardCharsets.UTF_8);
+        byte[] originalPlain = Arrays.copyOf(plain, plain.length);
+        char[] password = "Owner-Backup-Passphrase-2026".toCharArray();
+        char[] originalPassword = Arrays.copyOf(password, password.length);
+
+        byte[] encrypted = ContinuityBackupCodec.encrypt(plain, password);
+        assertArrayEquals(originalPlain, plain);
+        assertArrayEquals(originalPassword, password);
+
+        byte[] restored = ContinuityBackupCodec.decrypt(encrypted, password);
+        assertArrayEquals(originalPlain, restored);
+        assertArrayEquals(originalPassword, password);
+    }
+
+    @Test public void rejectsOverlongPassphraseWithoutMutatingIt() throws Exception {
+        char[] password = new char[129];
+        Arrays.fill(password, 'x');
+        char[] before = Arrays.copyOf(password, password.length);
+        try {
+            ContinuityBackupCodec.encrypt(new byte[]{1}, password);
+            fail("Overlong passphrase must be rejected.");
+        } catch (IllegalArgumentException expected) {
+            assertArrayEquals(before, password);
+        }
+    }
+
     @Test public void encryptDecryptRoundTrip() throws Exception {
         byte[] original = "{\"notes\":\"owner-approved\",\"timeline\":[]}".getBytes(StandardCharsets.UTF_8);
         byte[] encrypted = ContinuityBackupCodec.encrypt(original, PASSWORD);
